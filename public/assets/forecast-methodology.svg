@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 230" width="640" height="230" fill="none">
+  <rect width="640" height="230" rx="10" fill="#f9f9f9"/>
+  <!-- Fine horizontal rules -->
+  <line x1="36" y1="48" x2="604" y2="48" stroke="#e5e7eb" stroke-dasharray="3 4"/>
+  <line x1="36" y1="98" x2="604" y2="98" stroke="#e5e7eb" stroke-dasharray="3 4"/>
+  <line x1="36" y1="148" x2="604" y2="148" stroke="#e5e7eb" stroke-dasharray="3 4"/>
+  <line x1="36" y1="184" x2="604" y2="184" stroke="#d9dadc"/>
+
+  <!-- Today vertical marker -->
+  <line x1="378" y1="30" x2="378" y2="184" stroke="#030712" stroke-width="1.25" stroke-dasharray="4 4"/>
+  <text x="378" y="22" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#030712">HARI INI</text>
+
+  <!-- Shaded Kisaran Sepi - Ramai band -->
+  <path d="M378 96 L422 86 L466 78 L510 68 L554 62 L600 54 L600 132 L554 126 L510 120 L466 114 L422 108 L378 96 Z" fill="#0b7a55" fill-opacity="0.14"/>
+
+  <!-- Catatan Penjualan Kemarin (Deep Sky Blue) -->
+  <path d="M36 146 L84 134 L132 142 L180 118 L228 124 L276 106 L324 114 L378 96" stroke="#00598a" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="84" cy="134" r="3.5" fill="#00a6f4"/>
+  <circle cx="180" cy="118" r="3.5" fill="#00a6f4"/>
+  <circle cx="276" cy="106" r="3.5" fill="#00a6f4"/>
+  <circle cx="378" cy="96" r="4.5" fill="#030712"/>
+
+  <!-- Perkiraan Laku ke Depan (Bold Emerald) -->
+  <path d="M378 96 L422 97 L466 96 L510 94 L554 94 L600 93" stroke="#0b7a55" stroke-width="3.2" stroke-linecap="round"/>
+  <circle cx="466" cy="96" r="3.8" fill="#0b7a55"/>
+  <circle cx="554" cy="94" r="3.8" fill="#0b7a55"/>
+  <circle cx="600" cy="93" r="4" fill="#0b7a55"/>
+
+  <!-- Simple layman legend -->
+  <circle cx="44" cy="208" r="4" fill="#00598a"/>
+  <text x="54" y="212" font-family="Inter, sans-serif" font-size="11.5" font-weight="500" fill="#364153">Catatan Penjualan Kemarin</text>
+
+  <circle cx="256" cy="208" r="4" fill="#0b7a55"/>
+  <text x="266" y="212" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" fill="#030712">Perkiraan Laku ke Depan</text>
+
+  <rect x="444" y="202" width="14" height="12" rx="2" fill="#0b7a55" fill-opacity="0.22"/>
+  <text x="464" y="212" font-family="Inter, sans-serif" font-size="11.5" font-weight="500" fill="#4a5565">Kisaran Sepi – Ramai</text>
+</svg>

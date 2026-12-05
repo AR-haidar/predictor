@@ -1,0 +1,199 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* White Drafting Sheet palette (DESIGN.md) */
+  --color-primary: #000000;
+  --color-on-primary: #ffffff;
+  --color-sky-brand: #00a6f4;
+  --color-sky-deep: #00598a;
+  --color-sky-tint: #e6f8ff;
+  --color-sky-line: #74d4ff;
+  --color-pink-brand: #f6339a;
+  --color-fuchsia-brand: #e12afb;
+  --color-emerald-forecast: #0b7a55;
+
+  --color-canvas: #ffffff;
+  --color-canvas-soft: #fafafa;
+  --color-surface-stage: #f9f9f9;
+  --color-surface-chip: #ededee;
+  --color-hairline: #f2f2f3;
+  --color-hairline-strong: #d9dadc;
+
+  --color-ink: #030712;
+  --color-ink-body: #364153;
+  --color-ink-muted: #4a5565;
+  --color-ink-soft: #6a7282;
+  --color-ink-faint: #99a1af;
+
+  /* Familiar high-contrast status colors for shopkeepers */
+  --color-danger-bg: #fef2f2;
+  --color-danger-border: #fecaca;
+  --color-danger-text: #991b1b;
+  --color-danger-icon: #dc2626;
+
+  --color-warning-bg: #fffbeb;
+  --color-warning-border: #fde68a;
+  --color-warning-text: #92400e;
+  --color-warning-icon: #d97706;
+
+  --color-success-bg: #ecfdf5;
+  --color-success-border: #a7f3d0;
+  --color-success-text: #065f46;
+  --color-success-icon: #0b7a55;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    font-size: 16px;
+    color: var(--color-ink);
+    background-color: var(--color-canvas);
+    scroll-behavior: smooth;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  body {
+    font-size: 16px;
+    line-height: 1.65;
+    color: var(--color-ink);
+    background-color: var(--color-canvas);
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid #00598a;
+    outline-offset: 2px;
+  }
+
+  details > summary {
+    list-style: none;
+    cursor: pointer;
+  }
+  details > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  button:not(:disabled),
+  a[href],
+  [role="button"]:not([aria-disabled="true"]),
+  [role="option"],
+  [role="menuitem"],
+  [role="tab"],
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled),
+  label[for] {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  input:disabled {
+    cursor: not-allowed;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Signature diagonal drafting hatch for wide desktop outer gutters */
+.gutter-hatch {
+  background-color: #ffffff;
+  background-image: repeating-linear-gradient(
+    315deg,
+    #f2f2f3 0px,
+    #f2f2f3 1px,
+    transparent 1px,
+    transparent 10px
+  );
+}
+
+/* Subtle dotted drafting stage for charts & visual previews */
+.drafting-stage {
+  background-color: #f9f9f9;
+  background-image: radial-gradient(#e4e4e7 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+/* Flat 8px framing sheet separating cards without heavy shadows */
+.sheet-frame {
+  background-color: #f2f2f3;
+  padding: 8px;
+}
+
+/* Eyebrow mono labels in Sky, Pink, or Fuchsia */
+.eyebrow-mono {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Clean A4 landscape print styling for Cetak / PDF Daftar Belanja */
+@media print {
+  @page {
+    size: A4 landscape;
+    margin: 12mm;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #030712 !important;
+    font-size: 11px !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .sheet-frame {
+    background: transparent !important;
+    padding: 0 !important;
+  }
+
+  .print-card {
+    border: 1px solid #d9dadc !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    break-inside: avoid;
+  }
+
+  table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    font-size: 10px !important;
+  }
+
+  th, td {
+    border: 1px solid #d9dadc !important;
+    padding: 6px 7px !important;
+  }
+
+  thead {
+    display: table-header-group;
+  }
+
+  tr {
+    break-inside: avoid;
+  }
+}

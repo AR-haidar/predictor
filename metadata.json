@@ -1,0 +1,6 @@
+{
+  "name": "Predictor — Prediksi Permintaan & Stok UMKM",
+  "description": "Aplikasi web interaktif untuk memprediksi permintaan produk UMKM menggunakan Auto-ARIMA dan ETS, menghitung Safety Stock & Reorder Point, serta mengelola batch kedaluwarsa (expired).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

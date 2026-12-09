@@ -239,31 +239,6 @@ Tanggal,Nama_Produk,Satuan,Jumlah_Terjual,Stok_Saat_Ini,Expired
 
 ---
 
-## Daftar Endpoint API Utama
-
-Endpoint yang ditandai **Auth: Ya** memerlukan header `Authorization: Bearer <FIREBASE_ID_TOKEN>`.
-
-| Method | Endpoint | Auth | Deskripsi |
-| :---: | :--- | :---: | :--- |
-| `GET` | `/api/templates/xlsx` | Tidak | Unduh templat dataset Excel (`.xlsx`) beserta panduan pengisian. |
-| `GET` | `/api/templates/csv` | Tidak | Unduh templat dataset CSV (`.csv`). |
-| `GET` | `/api/me` | Ya | Ambil profil akun & nama UMKM pengguna yang sedang masuk. |
-| `PATCH` | `/api/me` | Ya | Perbarui nama pemilik dan nama UMKM. |
-| `GET` | `/api/datasets` | Ya | Daftar seluruh dataset milik pengguna. |
-| `POST` | `/api/datasets/sample` | Ya | Muat dataset sampel UMKM (8 produk makanan & minuman harian). |
-| `POST` | `/api/datasets/import` | Ya | Unggah & validasi dataset `.csv`/`.xlsx` (payload JSON base64). |
-| `GET` | `/api/datasets/:datasetId` | Ya | Ambil ringkasan dataset dan daftar produknya. |
-| `DELETE` | `/api/datasets/:datasetId` | Ya | Hapus dataset beserta seluruh data terkait (cascade). |
-| `GET` | `/api/products/:productId/history` | Ya | Ambil riwayat penjualan harian/mingguan dan prediksi terakhir produk. |
-| `POST` | `/api/forecasts/run` | Ya | Jalankan peramalan (`AUTO` / `ARIMA` / `ETS`, `daily` / `weekly`, `horizonDays` `1–90`). |
-| `PATCH` | `/api/products/:productId/settings` | Ya | Simpan `leadTimeDays` (`1–60`) dan `serviceLevel` (`0.9` / `0.95` / `0.99`), lalu hitung ulang stok. |
-| `GET` | `/api/products/:productId/inventory` | Ya | Ambil hasil perencanaan stok, *Safety Stock*, *ROP*, dan simulasi batch FEFO (`?horizon=1..90`). |
-| `GET` | `/api/datasets/:datasetId/recap` | Ya | Ambil rekapitulasi daftar belanja semua produk diurutkan berdasarkan urgensi (`?horizon=1..90`). |
-| `POST` | `/api/datasets/:datasetId/recalculate` | Ya | Hitung ulang peramalan & rencana stok seluruh produk pada dataset. |
-| `GET` | `/api/datasets/:datasetId/export/xlsx` | Ya | Unduh laporan Excel multi-sheet `.xlsx` (`?horizon=1..90`). |
-
----
-
 ## Tim Pengembang
 
 **Mahabarata Team** — Program Studi Rekayasa Perangkat Lunak, Universitas Pendidikan Indonesia (UPI)  

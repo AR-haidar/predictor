@@ -1,0 +1,1281 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Buku Panduan Lengkap (Manual Book) — Predictor UMKM</title>
+  <meta
+    name="description"
+    content="Panduan lengkap penggunaan aplikasi Predictor untuk pemilik warung, toko kelontong, dan grosir: mulai dari input data, membaca perkiraan barang laku, mengatur stok & kedaluwarsa FEFO H-7, hingga mencetak daftar belanja."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body id="atas">
+  <a href="#main-content" class="skip-link">Lewati ke isi panduan</a>
+
+  <!-- Top Navigation Bar -->
+  <header class="topbar no-print">
+    <div class="topbar-inner">
+      <a href="#atas" class="brand" aria-label="Predictor Manual Book — Ke awal halaman">
+        <span class="brand-mark" aria-hidden="true">P</span>
+        <span class="brand-title">Predictor</span>
+        <span class="brand-sub">Buku Panduan Pengguna v1.0.0</span>
+      </a>
+
+      <div class="topbar-actions">
+        <button
+          type="button"
+          id="mobile-toc-toggle"
+          class="btn btn-toc-mobile"
+          aria-expanded="false"
+          aria-controls="toc-panel"
+        >
+          Daftar Isi
+        </button>
+        <button type="button" id="expand-all-btn" class="btn">
+          Buka Semua Bagian
+        </button>
+        <button type="button" id="collapse-all-btn" class="btn">
+          Tutup Semua Bagian
+        </button>
+        <button type="button" id="print-btn" class="btn btn-primary">
+          Cetak / Simpan PDF
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace Grid -->
+  <div class="shell">
+    <!-- Left Sticky Table of Contents & Search -->
+    <aside id="toc-panel" class="toc-panel no-print" aria-label="Daftar Isi dan Pencarian Panduan">
+      <div class="search-box">
+        <label for="manual-search" class="search-label">Cari Topik atau Kata Kunci</label>
+        <div class="search-input-wrap">
+          <span class="search-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </span>
+          <input
+            id="manual-search"
+            type="search"
+            class="search-input"
+            placeholder="Misal: expired, FEFO, Excel, 90 hari..."
+            autocomplete="off"
+          />
+          <button
+            type="button"
+            id="clear-search"
+            class="search-clear"
+            aria-label="Hapus kata kunci pencarian"
+            hidden
+          >
+            &times;
+          </button>
+        </div>
+        <p id="search-status" class="search-status" aria-live="polite">
+          Menampilkan seluruh 6 bab panduan.
+        </p>
+      </div>
+
+      <nav aria-label="Daftar Isi Bab">
+        <p class="toc-heading">Daftar Isi Panduan</p>
+        <ul class="toc-list">
+          <li>
+            <a href="#bab-1" class="toc-link" data-target="bab-1">
+              <span class="toc-num">01</span>
+              <span>Apa Itu Predictor &amp; Cara Mulai Pakai</span>
+            </a>
+            <ul class="toc-sublist">
+              <li><a href="#bab-1-manfaat" class="toc-sublink">Manfaat untuk Pemilik Toko</a></li>
+              <li><a href="#bab-1-login" class="toc-sublink">Masuk Akun Google &amp; Mengenal Menu</a></li>
+            </ul>
+          </li>
+          <li>
+            <a href="#bab-2" class="toc-link" data-target="bab-2">
+              <span class="toc-num">02</span>
+              <span>Langkah 1 — Input Data Penjualan</span>
+            </a>
+            <ul class="toc-sublist">
+              <li><a href="#bab-2-cara" class="toc-sublink">Template, Sampel UMKM &amp; Unggah File</a></li>
+              <li><a href="#bab-2-kolom" class="toc-sublink">Penjelasan 6 Kolom Wajib</a></li>
+              <li><a href="#bab-2-validasi" class="toc-sublink">Membaca Validasi &amp; Pratinjau</a></li>
+            </ul>
+          </li>
+          <li>
+            <a href="#bab-3" class="toc-link" data-target="bab-3">
+              <span class="toc-num">03</span>
+              <span>Langkah 2 — Perkiraan Barang Laku</span>
+            </a>
+            <ul class="toc-sublist">
+              <li><a href="#bab-3-pilih" class="toc-sublink">Pilih Barang, Hari/Minggu &amp; 1–90 Hari</a></li>
+              <li><a href="#bab-3-grafik" class="toc-sublink">Cara Membaca Grafik &amp; Rentang Ramai–Sepi</a></li>
+              <li><a href="#bab-3-teknis" class="toc-sublink">Detail Teknis (Auto-ARIMA, ETS, Python)</a></li>
+            </ul>
+          </li>
+          <li>
+            <a href="#bab-4" class="toc-link" data-target="bab-4">
+              <span class="toc-num">04</span>
+              <span>Langkah 3 — Atur Stok &amp; Kedaluwarsa</span>
+            </a>
+            <ul class="toc-sublist">
+              <li><a href="#bab-4-pengaturan" class="toc-sublink">Lama Kirim &amp; Tingkat Aman</a></li>
+              <li><a href="#bab-4-status" class="toc-sublink">Cadangan, Batas Minimum &amp; Warna Status</a></li>
+              <li><a href="#bab-4-expired" class="toc-sublink">Logika Multi-Batch, H-7 &amp; FEFO</a></li>
+            </ul>
+          </li>
+          <li>
+            <a href="#bab-5" class="toc-link" data-target="bab-5">
+              <span class="toc-num">05</span>
+              <span>Langkah 4 — Daftar Belanja &amp; Ekspor</span>
+            </a>
+            <ul class="toc-sublist">
+              <li><a href="#bab-5-prioritas" class="toc-sublink">Membaca Urutan Prioritas Belanja</a></li>
+              <li><a href="#bab-5-ekspor" class="toc-sublink">Unduh Excel (.xlsx) &amp; Cetak PDF</a></li>
+            </ul>
+          </li>
+          <li>
+            <a href="#bab-6" class="toc-link" data-target="bab-6">
+              <span class="toc-num">06</span>
+              <span>FAQ &amp; Panduan Teknis Singkat</span>
+            </a>
+            <ul class="toc-sublist">
+              <li><a href="#bab-6-faq" class="toc-sublink">Tanya Jawab Pemilik Toko</a></li>
+              <li><a href="#bab-6-akademik" class="toc-sublink">Tim Pengembang &amp; Menjalankan Server</a></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- Main Guide Content -->
+    <main id="main-content" class="content-area">
+      <!-- Print Letterhead -->
+      <div class="print-only">
+        <p style="font-size: 16pt; font-weight: 700; margin-bottom: 4px;">
+          BUKU PANDUAN PENGGUNA (MANUAL BOOK) — APLIKASI PREDICTOR v1.0.0
+        </p>
+        <p style="font-size: 9.5pt; color: #4a5565;">
+          Prediksi Permintaan Produk &amp; Perencanaan Persediaan Stok UMKM · Mahabarata Team — Prodi RPL UPI
+        </p>
+      </div>
+
+      <!-- Hero Banner -->
+      <header class="hero-banner">
+        <p class="eyebrow eyebrow-sky">BUKU PANDUAN RESMI PENGGUNA PREDICTOR · V1.0.0</p>
+        <h1 class="hero-title">
+          Panduan Lengkap Mengatur Stok Warung &amp; Toko dengan Predictor
+        </h1>
+        <p class="hero-lead">
+          Buku panduan ini disusun langkah demi langkah dengan bahasa sehari-hari untuk membantu pemilik
+          warung, toko kelontong, dan usaha grosir memanfaatkan aplikasi <strong>Predictor</strong>—mulai dari
+          memasukkan catatan penjualan, membaca perkiraan barang laku, mencegah barang kedaluwarsa, hingga
+          mencetak daftar belanja yang siap dibawa ke supplier.
+        </p>
+        <div class="hero-meta">
+          <span>6 Bab Panduan Lengkap</span>
+          <span aria-hidden="true">·</span>
+          <span>Alur Kerja 4 Langkah</span>
+          <span aria-hidden="true">·</span>
+          <span>Bahasa Ramah Pemilik Usaha + Referensi Akademik</span>
+        </div>
+      </header>
+
+      <!-- Search Empty State -->
+      <div id="empty-search" class="empty-search" hidden role="status">
+        <p style="font-size: 16px; font-weight: 700; color: #030712;">
+          Kata kunci tidak ditemukan di panduan
+        </p>
+        <p style="font-size: 14px; color: #4a5565; max-width: 48ch;">
+          Coba gunakan kata yang lebih singkat, seperti <code>expired</code>, <code>Excel</code>,
+          <code>stok cadangan</code>, <code>90 hari</code>, atau <code>login</code>.
+        </p>
+        <button type="button" id="reset-search-btn" class="btn btn-primary">
+          Tampilkan Semua Bab
+        </button>
+      </div>
+
+      <!-- ================================================================== -->
+      <!-- BAB 1: APA ITU PREDICTOR & CARA MULAI PAKAI                        -->
+      <!-- ================================================================== -->
+      <section
+        id="bab-1"
+        class="chapter"
+        data-chapter="1"
+        data-keywords="pendahuluan manfaat login google akun menu navigasi kelola stok profil toko keluar"
+      >
+        <header class="chapter-header">
+          <p class="eyebrow eyebrow-sky">BAB 01 · PENGENALAN &amp; MULAI PAKAI</p>
+          <h2 class="chapter-title">Apa Itu Predictor &amp; Cara Mulai Pakai</h2>
+          <p class="chapter-intro">
+            Kenali bagaimana Predictor membantu keputusan belanja harian di toko Anda tanpa perlu
+            menghitung rumus yang rumit.
+          </p>
+        </header>
+
+        <div id="bab-1-manfaat" class="subsection">
+          <h3 class="subsection-title">1.1 Manfaat Utama Predictor bagi Pemilik Warung, Toko, dan Grosir</h3>
+          <div class="prose">
+            <p>
+              Banyak pemilik usaha masih memperkirakan jumlah belanja stok hanya mengandalkan ingatan atau
+              perasaan. Cara tersebut sering menimbulkan tiga masalah yang langsung menggerus keuntungan:
+            </p>
+          </div>
+
+          <div class="sheet-frame">
+            <div class="sheet-grid grid-3">
+              <div class="sheet-card">
+                <p class="eyebrow eyebrow-pink" style="margin-bottom: 6px;">MASALAH 01</p>
+                <h4 style="font-size: 16px; margin-bottom: 8px;">Mencegah Barang Laris Mendadak Habis</h4>
+                <p style="font-size: 14px;">
+                  Ketika barang kebutuhan harian seperti air mineral, kopi botol, atau roti habis di rak saat
+                  pembeli sedang ramai, pembeli sering pindah ke toko sebelah. Predictor memberi tahu
+                  <strong>batas minimum stok</strong> agar Anda sempat memesan ulang sebelum barang benar-benar kosong.
+                </p>
+              </div>
+              <div class="sheet-card">
+                <p class="eyebrow eyebrow-sky" style="margin-bottom: 6px;">MASALAH 02</p>
+                <h4 style="font-size: 16px; margin-bottom: 8px;">Menghindari Belanja Berlebihan</h4>
+                <p style="font-size: 14px;">
+                  Membeli stok terlalu banyak membuat uang modal macet di gudang dan gudang menjadi penuh sesak.
+                  Predictor menghitung kebutuhan secara terukur sesuai kecepatan jual barang selama rentang waktu
+                  yang Anda pilih (misalnya 7, 14, atau 30 hari).
+                </p>
+              </div>
+              <div class="sheet-card">
+                <p class="eyebrow eyebrow-emerald" style="margin-bottom: 6px;">MASALAH 03</p>
+                <h4 style="font-size: 16px; margin-bottom: 8px;">Mengurangi Kerugian Barang Kedaluwarsa</h4>
+                <p style="font-size: 14px;">
+                  Untuk produk makanan dan minuman harian, stok lama sering tertimbun stok baru hingga melewati
+                  tanggal kedaluwarsa. Predictor otomatis memisahkan barang kedaluwarsa dan menandai kloter yang
+                  sisa umurnya <strong>7 hari atau kurang (H-7)</strong>.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="bab-1-login" class="subsection">
+          <h3 class="subsection-title">1.2 Langkah Masuk dengan Akun Google &amp; Mengenal Menu Utama</h3>
+          <div class="prose">
+            <p>
+              Data penjualan toko bersifat pribadi dan disimpan di akun masing-masing. Ikuti langkah berikut saat
+              pertama kali membuka Predictor:
+            </p>
+            <ol>
+              <li>
+                <strong>Buka halaman utama aplikasi Predictor</strong> di browser HP maupun laptop. Anda akan melihat
+                halaman <strong>Beranda</strong> yang berisi pengenalan singkat dan tombol hitam besar bertuliskan
+                <strong>Mulai Analisis</strong>.
+              </li>
+              <li>
+                <strong>Masuk menggunakan Akun Google:</strong> Klik tombol <strong>Mulai Analisis</strong> di Beranda,
+                atau klik tombol <strong>Masuk Google</strong> di pojok kanan atas layar. Jendela pilihan akun Google
+                akan muncul—pilih alamat Gmail yang biasa Anda pakai. Setelah berhasil masuk, aplikasi akan langsung
+                mengarahkan Anda ke halaman <strong>Input Data</strong>.
+              </li>
+              <li>
+                <strong>Jika jendela login tertahan atau halaman tampak macet:</strong> Pastikan pop-up di browser tidak
+                diblokir untuk situs Predictor, lalu muat ulang (<em>refresh</em>) halaman browser Anda
+                (tekan <kbd>F5</kbd> atau tarik layar ke bawah di HP). Karena akun Anda sudah tersimpan di sesi
+                browser, halaman akan otomatis mengenali akun Anda tanpa perlu mengisi ulang data.
+              </li>
+            </ol>
+          </div>
+
+          <div class="sheet-frame">
+            <div class="sheet-card">
+              <h4 style="font-size: 15.5px; margin-bottom: 12px;">Mengenal Menu di Bagian Atas Layar</h4>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Nama Menu / Tombol</th>
+                      <th>Fungsi &amp; Kapan Digunakan</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>Beranda</strong></td>
+                      <td>Halaman depan berisi ringkasan manfaat aplikasi, alur 4 langkah, contoh tampilan grafik, dan tanya jawab awal.</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Kelola Stok</strong></td>
+                      <td>Satu menu utama yang langsung membuka ruang kerja berisi <strong>bilah 4 langkah</strong> (<code>01 Input Data</code> &rarr; <code>02 Perkiraan Laku</code> &rarr; <code>03 Atur Stok</code> &rarr; <code>04 Daftar Belanja</code>).</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Tentang</strong></td>
+                      <td>Menampilkan profil pengembang (<strong>Mahabarata Team</strong> — Prodi RPL UPI), panduan pemilik toko, dan dokumentasi rumus statistika.</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Ikon Profil Bulat</strong> <span style="color: #6a7282;">(pojok kanan atas)</span></td>
+                      <td>Setelah masuk akun, ikon bulat muncul di kanan atas. Klik ikon ini untuk melihat nama toko &amp; email Anda, membuka menu <strong>Ubah Profil Toko</strong> (mengganti nama pemilik dan nama warung/UMKM yang tercetak di laporan), atau menekan <strong>Keluar</strong>.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="callout callout-info">
+            <p class="callout-title">Tips Navigasi Cepat di dalam "Kelola Stok"</p>
+            <p class="callout-body">
+              Di bawah menu atas, saat Anda masuk ke <strong>Kelola Stok</strong>, muncul bilah 4 langkah bernomor
+              <code>01</code> sampai <code>04</code>. Anda cukup klik nama langkah mana saja untuk berpindah langsung
+              dari melihat grafik perkiraan ke mengatur stok, atau langsung ke daftar belanja—selama catatan penjualan
+              aktif sudah dimuat.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================== -->
+      <!-- BAB 2: LANGKAH 1 — INPUT DATASET                                   -->
+      <!-- ================================================================== -->
+      <section
+        id="bab-2"
+        class="chapter"
+        data-chapter="2"
+        data-keywords="input dataset upload csv xlsx excel template data sampel umkm tanggal nama_produk satuan jumlah_terjual stok_saat_ini expired 14 hari kosong nol validasi pratinjau"
+      >
+        <header class="chapter-header">
+          <p class="eyebrow eyebrow-sky">BAB 02 · LANGKAH 1 — INPUT DATA</p>
+          <h2 class="chapter-title">Menyiapkan &amp; Memasukkan Data Penjualan</h2>
+          <p class="chapter-intro">
+            Pelajari cara mencoba aplikasi dalam satu klik memakai data contoh, atau menyiapkan file Excel/CSV
+            catatan penjualan toko Anda sendiri dengan format yang benar.
+          </p>
+        </header>
+
+        <div id="bab-2-cara" class="subsection">
+          <h3 class="subsection-title">2.1 Tiga Cara Memulai di Halaman Input Data</h3>
+          <div class="grid-3">
+            <div class="sheet-frame">
+              <div class="sheet-card" style="height: 100%;">
+                <p class="eyebrow eyebrow-emerald" style="margin-bottom: 6px;">OPSI A · PALING CEPAT</p>
+                <h4 style="font-size: 16px; margin-bottom: 8px;">Gunakan Data Sampel UMKM</h4>
+                <p style="font-size: 14px;">
+                  Klik tombol hitam <strong>Gunakan Data Sampel UMKM</strong> jika Anda ingin langsung melihat cara kerja
+                  aplikasi tanpa menyiapkan file apa pun. Sistem otomatis mengisi <strong>8 produk toko makanan &amp; minuman
+                  harian</strong> selama <strong>45 hari</strong> (sudah mencakup contoh hari toko tutup dan barang
+                  yang hampir maupun sudah kedaluwarsa).
+                </p>
+              </div>
+            </div>
+            <div class="sheet-frame">
+              <div class="sheet-card" style="height: 100%;">
+                <p class="eyebrow eyebrow-sky" style="margin-bottom: 6px;">OPSI B · SIAPKAN FORMAT</p>
+                <h4 style="font-size: 16px; margin-bottom: 8px;">Unduh Contoh Format File</h4>
+                <p style="font-size: 14px;">
+                  Klik <strong>Excel (.xlsx)</strong> atau <strong>.csv</strong> di bawah kotak unggah untuk mengunduh
+                  file templat resmi. File Excel templat berisi dua lembar: <code>Template_Dataset</code> (contoh
+                  baris yang siap Anda ganti dengan data toko) dan <code>Panduan_Pengisian</code> sebagai pengingat
+                  aturan kolom.
+                </p>
+              </div>
+            </div>
+            <div class="sheet-frame">
+              <div class="sheet-card" style="height: 100%;">
+                <p class="eyebrow eyebrow-pink" style="margin-bottom: 6px;">OPSI C · DATA TOKO SENDIRI</p>
+                <h4 style="font-size: 16px; margin-bottom: 8px;">Unggah File Toko Sendiri</h4>
+                <p style="font-size: 14px;">
+                  Tarik dan lepaskan file <code>.xlsx</code> atau <code>.csv</code> ke kotak bertitik, atau klik
+                  <strong>Pilih File dari Perangkat</strong>. Ukuran file maksimal <strong>5 MB</strong>. File yang
+                  lolos pemeriksaan otomatis tersimpan di bagian <em>Catatan yang Pernah Disimpan</em> sehingga lain
+                  kali cukup diklik ulang tanpa unggah lagi.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="bab-2-kolom" class="subsection">
+          <h3 class="subsection-title">2.2 Penjelasan Rinci 6 Kolom Wajib pada File Excel / CSV</h3>
+          <div class="prose">
+            <p>
+              Baris pertama (header) pada lembar pertama file Excel atau file CSV Anda harus memiliki tepat
+              <strong>6 nama kolom</strong> berikut. Penulisan huruf besar/kecil tidak masalah, tetapi ejaannya
+              harus sesuai:
+            </p>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Nama Kolom</th>
+                  <th>Wajib?</th>
+                  <th>Format Penulisan</th>
+                  <th>Penjelasan Lengkap &amp; Contoh Pengisian</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>Tanggal</code></td>
+                  <td><strong>Ya</strong></td>
+                  <td><code>YYYY-MM-DD</code><br /><span style="font-size: 12px; color: #6a7282;">(atau <code>DD/MM/YYYY</code>)</span></td>
+                  <td>
+                    Tanggal transaksi penjualan dicatat. Contoh: <code>2026-11-01</code> (artinya 1 November 2026).
+                    Setiap produk harus memiliki rentang catatan minimal <strong>14 hari</strong> dari tanggal awal ke
+                    tanggal akhir.
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>Nama_Produk</code></td>
+                  <td><strong>Ya</strong></td>
+                  <td>Teks (maks. 120 huruf)</td>
+                  <td>
+                    Nama barang yang dijual, misalnya <code>Susu UHT Full Cream 1L</code> atau <code>Kopi Susu Botol 250ml</code>.
+                    Pastikan ejaan konsisten. Jika satu barang punya beberapa kloter (<em>batch</em>) kedaluwarsa,
+                    tulis baris baru dengan <code>Nama_Produk</code> yang persis sama.
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>Satuan</code></td>
+                  <td><strong>Ya</strong></td>
+                  <td>Teks</td>
+                  <td>
+                    Satuan hitung barang saat dijual/dibeli, misalnya <code>botol</code>, <code>kotak</code>,
+                    <code>bungkus</code>, <code>cup</code>, <code>pcs</code>, atau <code>kg</code>.
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>Jumlah_Terjual</code></td>
+                  <td><strong>Ya</strong></td>
+                  <td>Angka bulat <code>&ge; 0</code></td>
+                  <td>
+                    Berapa banyak barang laku pada tanggal tersebut (misalnya <code>24</code>). Jika hari itu tidak laku,
+                    isi <code>0</code>. Jangan isi huruf atau tanda minus.
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>Stok_Saat_Ini</code></td>
+                  <td><strong>Ya</strong></td>
+                  <td>Angka bulat <code>&ge; 0</code></td>
+                  <td>
+                    Sisa stok fisik barang di rak atau gudang pada kloter/tanggal terbaru. Jika Anda menulis 2 baris
+                    untuk kloter berbeda (misalnya kloter lama sisa 15, kloter baru sisa 40), tulis masing-masing jumlah
+                    stok kloter tersebut.
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>Expired</code></td>
+                  <td>Opsional<br /><span style="font-size: 12px; color: #6a7282;">(kolom harus ada)</span></td>
+                  <td><code>YYYY-MM-DD</code> atau kosong</td>
+                  <td>
+                    Tanggal kedaluwarsa kloter barang tersebut, contoh <code>2026-12-20</code>. Untuk barang yang tidak
+                    memiliki tanggal kedaluwarsa (misalnya alat tulis, plastik, atau barang non-pangan),
+                    <strong>kosongkan sel ini</strong> atau isi tanda strip <code>-</code>.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="prose">
+            <p><strong>Contoh isi tabel Excel / CSV yang benar (termasuk contoh multi-batch dan barang non-expired):</strong></p>
+          </div>
+          <pre><code>Tanggal,Nama_Produk,Satuan,Jumlah_Terjual,Stok_Saat_Ini,Expired
+2026-11-01,Susu UHT Full Cream 1L,kotak,24,15,2026-11-18
+2026-11-01,Susu UHT Full Cream 1L,kotak,0,40,2026-12-20
+2026-11-02,Susu UHT Full Cream 1L,kotak,19,15,2026-11-18
+2026-11-01,Gula Pasir Kemasan 1kg,kg,12,85,
+2026-11-02,Gula Pasir Kemasan 1kg,kg,15,85,</code></pre>
+
+          <div class="grid-2">
+            <div class="callout callout-info">
+              <p class="callout-title">Aturan Minimal 14 Hari &amp; Hari Toko Tutup Otomatis = 0</p>
+              <p class="callout-body">
+                Anda tidak perlu mengetik baris nol satu per satu ketika warung libur atau tutup. Jika tanggal
+                <code>2026-11-05</code> terlewat di file, sistem otomatis menyisipkan tanggal tersebut dengan
+                <code>Jumlah_Terjual = 0</code> agar urutan hari tetap utuh. Namun rentang tanggal antara hari pertama dan
+                hari terakhir per produk tetap harus minimal <strong>14 hari</strong>.
+              </p>
+            </div>
+            <div class="callout callout-warning">
+              <p class="callout-title">Tips Pencatatan CSV (Koma vs Titik Koma)</p>
+              <p class="callout-body">
+                Di Excel berbahasa Indonesia, file <code>.csv</code> terkadang tersimpan menggunakan pemisah titik koma
+                (<code>;</code>) bukan koma (<code>,</code>). Predictor sudah mendukung keduanya secara otomatis.
+                Pastikan kolom angka seperti <code>Jumlah_Terjual</code> dan <code>Stok_Saat_Ini</code> tidak berisi
+                satuan teks (tulis <code>24</code>, bukan <code>24 botol</code>).
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div id="bab-2-validasi" class="subsection">
+          <h3 class="subsection-title">2.3 Membaca Hasil Validasi &amp; Pratinjau Data</h3>
+          <div class="prose">
+            <p>
+              Begitu file selesai diunggah, Predictor langsung memeriksa kebenaran tiap baris:
+            </p>
+            <ul>
+              <li>
+                <strong>Jika ada kesalahan isi:</strong> Muncul kotak merah berisi daftar nomor baris yang perlu
+                diperbaiki (misalnya format tanggal salah, nama produk kosong, atau rentang data suatu barang kurang
+                dari 14 hari). Perbaiki file tersebut di Excel lalu unggah ulang.
+              </li>
+              <li>
+                <strong>Jika file lolos validasi:</strong> Di sisi kanan halaman muncul <strong>4 kartu ringkasan</strong>:
+                <em>Jumlah Jenis Barang</em>, <em>Rentang Catatan</em> (tanggal awal s.d. akhir), <em>Hari Tutup Diisi 0</em>
+                (berapa hari kosong yang otomatis dilengkapi), serta <em>Perlu Cek Kedaluwarsa</em> (jumlah kloter lewat
+                tanggal dan kloter hampir kedaluwarsa &le; 7 hari).
+              </li>
+              <li>
+                <strong>Memeriksa 2 Tab Pratinjau:</strong> Gunakan tab <strong>Ringkasan per Barang</strong> untuk
+                mengecek rata-rata laku per hari, stok layak jual, dan tanda kedaluwarsa tiap produk; atau pindah ke tab
+                <strong>Pratinjau Baris</strong> untuk melihat catatan tanggal per tanggal—baris bertanda <code>Isi 0 (Tutup)</code>
+                menandakan tanggal kosong yang otomatis diisi nol. Setelah yakin data benar, klik
+                <strong>Lihat Perkiraan Laku</strong> untuk masuk ke Langkah 2.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================== -->
+      <!-- BAB 3: LANGKAH 2 — PERKIRAAN BARANG LAKU                           -->
+      <!-- ================================================================== -->
+      <section
+        id="bab-3"
+        class="chapter"
+        data-chapter="3"
+        data-keywords="prediksi perkiraan barang laku cari produk harian mingguan 7 14 30 kustom 90 hari grafik ramai sepi detail teknis arima ets mape rmse python fastapi fallback"
+      >
+        <header class="chapter-header">
+          <p class="eyebrow eyebrow-pink">BAB 03 · LANGKAH 2 — PERKIRAAN LAKU</p>
+          <h2 class="chapter-title">Membaca Perkiraan Barang Laku</h2>
+          <p class="chapter-intro">
+            Ketahui perkiraan jumlah barang yang akan terjual dalam beberapa hari hingga beberapa bulan ke depan,
+            lengkap dengan rentang hari ramai sampai sepi serta detail teknis untuk kebutuhan akademik.
+          </p>
+        </header>
+
+        <div id="bab-3-pilih" class="subsection">
+          <h3 class="subsection-title">3.1 Memilih Produk, Tampilan Hari/Minggu, dan Periode Perkiraan (1–90 Hari)</h3>
+          <div class="prose">
+            <p>Di bagian atas halaman <strong>Perkiraan Barang Laku</strong>, terdapat tepat 3 pengaturan utama yang mudah dipakai:</p>
+            <ol>
+              <li>
+                <strong>1. Pilih Nama Barang (Kotak Pencarian Produk):</strong> Klik kotak nama barang, lalu ketik
+                sebagian nama barang (misalnya ketik <code>Susu</code> atau <code>Kopi</code>) untuk langsung menyaring
+                daftar tanpa harus menggulir panjang. Setiap pilihan juga menampilkan stok layak jual dan rata-rata
+                laku per hari.
+              </li>
+              <li>
+                <strong>2. Perkirakan untuk (Tombol Cepat &amp; Hari Kustom 1–90 Hari):</strong>
+                <ul>
+                  <li>
+                    Klik salah satu tombol cepat: <strong>1 Minggu (7 Hari)</strong>, <strong>2 Minggu (14 Hari)</strong>,
+                    atau <strong>1 Bulan (30 Hari)</strong>.
+                  </li>
+                  <li>
+                    Atau isi sendiri di kotak <strong>Atau isi jumlah hari</strong> dengan angka berapa saja mulai dari
+                    <strong>1 sampai maksimal 90 hari</strong> (misalnya <code>45</code> hari untuk persiapan stok
+                    menjelang bulan puasa/lebaran), lalu klik <strong>Terapkan</strong> atau tekan <kbd>Enter</kbd>.
+                    Pilihan jumlah hari ini otomatis ikut tersinkronisasi ke halaman <em>Atur Stok</em> dan <em>Daftar Belanja</em>.
+                  </li>
+                </ul>
+              </li>
+              <li>
+                <strong>3. Lihat hitungan per (Hari vs Minggu):</strong>
+                <ul>
+                  <li>
+                    Pilih <strong>Hari</strong> jika Anda ingin melihat grafik dan tabel angka laku untuk setiap
+                    tanggal satu per satu (cocok untuk melihat hari mana yang paling ramai, seperti Sabtu/Minggu).
+                  </li>
+                  <li>
+                    Pilih <strong>Minggu</strong> jika Anda lebih nyaman membaca total penjualan mingguan agar
+                    grafik terlihat lebih ringkas, terutama saat memilih periode 30–90 hari.
+                  </li>
+                </ul>
+              </li>
+            </ol>
+          </div>
+        </div>
+
+        <div id="bab-3-grafik" class="subsection">
+          <h3 class="subsection-title">3.2 Cara Membaca Kartu Ringkasan &amp; Grafik Penjualan</h3>
+          <div class="prose">
+            <p>
+              Tepat di bawah 3 kontrol tadi, muncul kartu <strong>Ringkasan Perkiraan Laku</strong> berbahasa lugas.
+              Anda dapat langsung membaca kalimat utamanya—misalnya: <em>"Dalam 2 minggu (14 hari) ke depan, Susu UHT
+              Full Cream 1L diperkirakan laku sekitar 312 kotak (rata-rata 22 kotak per hari). Biasanya paling ramai
+              di hari Sabtu, Minggu."</em>
+            </p>
+          </div>
+
+          <!-- Inline SVG Conceptual Chart Guide -->
+          <div class="sheet-frame">
+            <div class="sheet-card" style="display: flex; flex-direction: column; gap: 14px;">
+              <h4 style="font-size: 15.5px;">Panduan Visual Membaca Grafik Predictor</h4>
+              <div class="drafting-stage">
+                <svg
+                  viewBox="0 0 720 210"
+                  width="100%"
+                  role="img"
+                  aria-label="Ilustrasi cara membaca grafik Predictor: garis biru untuk penjualan kemarin, titik kuning untuk hari tutup, garis hijau tebal untuk perkiraan laku ke depan, dan pita hijau muda untuk kisaran sepi sampai ramai."
+                  style="display: block; max-width: 720px; margin: 0 auto;"
+                >
+                  <!-- Vertical divider line between history and forecast -->
+                  <line x1="370" y1="22" x2="370" y2="178" stroke="#d9dadc" stroke-width="1.5" stroke-dasharray="4 4" />
+                  <text x="200" y="20" text-anchor="middle" fill="#00598a" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600">CATATAN KEMARIN</text>
+                  <text x="535" y="20" text-anchor="middle" fill="#0b7a55" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600">PERKIRAAN KE DEPAN</text>
+
+                  <!-- Confidence band (95% soft, 80% medium) -->
+                  <polygon
+                    points="370,86 435,66 505,52 575,44 645,36 690,32 690,154 645,148 575,142 505,134 435,124 370,104"
+                    fill="#10b981"
+                    fill-opacity="0.12"
+                  />
+                  <polygon
+                    points="370,90 435,76 505,66 575,60 645,54 690,50 690,136 645,130 575,126 505,120 435,112 370,100"
+                    fill="#10b981"
+                    fill-opacity="0.22"
+                  />
+
+                  <!-- Historical line (Blue) -->
+                  <polyline
+                    fill="none"
+                    stroke="#00598a"
+                    stroke-width="2.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    points="35,120 85,105 135,112 185,172 235,98 285,84 335,94 370,95"
+                  />
+                  <!-- Closed day dot (Amber) -->
+                  <circle cx="185" cy="172" r="5" fill="#d97706" stroke="#ffffff" stroke-width="2" />
+                  <text x="185" y="194" text-anchor="middle" fill="#92400e" font-family="Inter, sans-serif" font-size="11" font-weight="600">Titik kuning = tutup (0)</text>
+
+                  <!-- Forecast line (Bold Emerald) -->
+                  <polyline
+                    fill="none"
+                    stroke="#0b7a55"
+                    stroke-width="3.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    points="370,95 435,94 505,93 575,93 645,92 690,93"
+                  />
+
+                  <!-- Callout annotations -->
+                  <circle cx="575" cy="60" r="3.5" fill="#0b7a55" />
+                  <text x="575" y="49" text-anchor="middle" fill="#065f46" font-family="Inter, sans-serif" font-size="11" font-weight="600">Batas perkiraan ramai</text>
+                  <circle cx="575" cy="126" r="3.5" fill="#0b7a55" />
+                  <text x="575" y="142" text-anchor="middle" fill="#065f46" font-family="Inter, sans-serif" font-size="11" font-weight="600">Batas perkiraan sepi</text>
+                </svg>
+              </div>
+
+              <div class="grid-2" style="gap: 12px;">
+                <div style="font-size: 14px;">
+                  <p><strong>Arti garis dan warna pada grafik:</strong></p>
+                  <ul style="padding-left: 18px; margin-top: 6px; display: flex; flex-direction: column; gap: 6px;">
+                    <li><strong style="color: #00598a;">Garis Biru:</strong> Catatan penjualan yang sudah terjadi pada hari-hari kemarin.</li>
+                    <li><strong style="color: #92400e;">Titik Kuning:</strong> Tanggal toko tutup yang otomatis tercatat <code>0</code> terjual.</li>
+                    <li><strong style="color: #0b7a55;">Garis Hijau Tebal:</strong> Angka perkiraan paling wajar untuk penjualan hari/minggu ke depan.</li>
+                    <li><strong style="color: #065f46;">Area Hijau Lembut (Pita Sepi–Ramai):</strong> Rentang kemungkinan penjualan paling sepi hingga paling ramai.</li>
+                  </ul>
+                </div>
+                <div class="example-calc" style="padding: 14px 16px;">
+                  <p style="font-size: 13.5px; font-weight: 700; color: #030712;">Contoh Cara Membaca untuk Keputusan Toko</p>
+                  <p style="font-size: 13.5px;">
+                    Misalnya saat Anda mengarahkan kursor ke tanggal <strong>Sabtu depan</strong>, tooltip menunjukkan:
+                    Perkiraan laku <code>28 kotak</code>, kisaran sepi–ramai (80%) <code>21 – 35 kotak</code>. Artinya,
+                    pada kondisi normal produk laku sekitar 28 kotak, namun bila sedang sepi bisa hanya laku 21 kotak
+                    dan bila akhir pekan sedang ramai bisa mencapai 35 kotak. Di bawah grafik juga terdapat tabel
+                    <strong>Rincian Perkiraan</strong> per tanggal lengkap dengan penanda akhir pekan.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="bab-3-teknis" class="subsection">
+          <h3 class="subsection-title">3.3 Memahami Lipatan "Lihat Detail Teknis (Untuk Mahasiswa/Dosen)"</h3>
+          <div class="prose">
+            <p>
+              Untuk menjaga tampilan utama tetap bersih bagi pemilik warung, seluruh istilah statistik ditempatkan
+              di dalam panel lipatan paling bawah bertuliskan <strong>Lihat Detail Teknis (Untuk Mahasiswa/Dosen) —
+              Metode, MAPE, RMSE &amp; CI 95%</strong>. Jika Anda membukanya, terdapat beberapa bagian penting:
+            </p>
+            <ul>
+              <li>
+                <strong>Pilihan Metode Peramalan:</strong>
+                <ul>
+                  <li>
+                    <strong>Otomatis Terbaik (Mode Bawaan):</strong> Sistem menghitung dua model sekaligus di balik layar—yaitu
+                    <strong>Auto-ARIMA</strong> dan <strong>ETS (Holt-Winters)</strong>—lalu otomatis memilih model yang
+                    memiliki nilai kesalahan <strong>RMSE terkecil</strong> pada data historis barang tersebut.
+                  </li>
+                  <li>
+                    <strong>Auto-ARIMA:</strong> Cocok untuk membaca pola ketergantungan antarhari (<em>Autoregressive</em>,
+                    <em>Differencing</em>, <em>Moving Average</em>) beserta pola mingguan 7 hari, menggunakan seleksi
+                    orde terbaik berdasarkan nilai AIC terkecil.
+                  </li>
+                  <li>
+                    <strong>ETS (Holt-Winters):</strong> Pemulusan eksponensial yang menangkap komponen level dasar,
+                    tren naik/turun (termasuk tren teredam), dan pola musiman mingguan 7 hari.
+                  </li>
+                </ul>
+              </li>
+              <li>
+                <strong>Opsi Pita Ekstrem CI 95%:</strong> Selain pita standar <strong>CI 80%</strong> (<em>Z = 1,28</em>),
+                Anda dapat mencentang <em>Tampilkan pita ekstrem CI 95% di grafik</em> (<em>Z = 1,96</em>) untuk melihat
+                batas skenario paling ekstrem.
+              </li>
+              <li>
+                <strong>Metrik Evaluasi Akurasi:</strong>
+                <ul>
+                  <li><strong>MAPE:</strong> Rata-rata persentase selisih perkiraan terhadap penjualan aktual (dievaluasi pada hari ketika penjualan &gt; 0 agar tidak terjadi pembagian nol). Pada tampilan pemilik toko, angka ini diterjemahkan menjadi <em>Tingkat Kecocokan Hitungan</em> (misalnya <em>Sangat Cocok</em>).</li>
+                  <li><strong>RMSE:</strong> Akar rata-rata kuadrat galat dalam satuan barang asli (misal kotak/botol), sekaligus menunjukkan pembandingan langsung skor Auto-ARIMA vs ETS.</li>
+                  <li><strong>&sigma; Residual:</strong> Simpangan baku galat harian yang menjadi dasar pelebaran pita perkiraan serta perhitungan Stok Cadangan di Langkah 3.</li>
+                </ul>
+              </li>
+              <li>
+                <strong>Indikator Mesin Hitung Aktif:</strong> Di dalam kartu <em>Model Terpilih</em>, tertulis sumber mesin
+                yang menghitung perkiraan tersebut—yakni <code>Python FastAPI (statsmodels / pmdarima)</code> apabila
+                layanan Python aktif, atau <code>TypeScript Cadangan (Fallback)</code> apabila layanan Python sedang mati
+                atau melewati batas waktu tunggu.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================== -->
+      <!-- BAB 4: LANGKAH 3 — ATUR STOK & KEDALUWARSA                         -->
+      <!-- ================================================================== -->
+      <section
+        id="bab-4"
+        class="chapter"
+        data-chapter="4"
+        data-keywords="atur stok lead time lama pengiriman supplier service level tingkat aman safety stock stok cadangan reorder point batas minimum stok segera belanja stok menipis aman multi-batch expired kedaluwarsa h-7 fefo hangus masa simpan"
+      >
+        <header class="chapter-header">
+          <p class="eyebrow eyebrow-fuchsia">BAB 04 · LANGKAH 3 — ATUR STOK</p>
+          <h2 class="chapter-title">Mengatur Stok &amp; Mengamankan Barang Kedaluwarsa</h2>
+          <p class="chapter-intro">
+            Halaman ini menerjemahkan angka perkiraan laku menjadi keputusan belanja yang aman: berapa cadangan
+            yang harus disiapkan, kapan harus mulai memesan ulang, serta cara mengamankan barang agar tidak terbuang.
+          </p>
+        </header>
+
+        <div id="bab-4-pengaturan" class="subsection">
+          <h3 class="subsection-title">4.1 Pengaturan Lama Pengiriman Supplier &amp; Tingkat Aman Anti-Kehabisan</h3>
+          <div class="prose">
+            <p>Di panel kiri <strong>Pengaturan Barang</strong>, Anda dapat menyesuaikan 4 parameter untuk setiap barang:</p>
+            <ol>
+              <li>
+                <strong>Pilih Nama Barang &amp; Siapkan Stok Untuk (1–90 Hari):</strong> Pilih barang yang ingin dicek
+                dan tentukan untuk berapa hari ke depan stok disiapkan (7, 14, 30 hari, atau isi hari kustom 1–90 hari).
+              </li>
+              <li>
+                <strong>Lama Barang Dikirim Supplier (Lead Time):</strong> Isi berapa hari waktu tunggu sejak Anda
+                menghubungi supplier/sales sampai barang tiba di warung. Nilai bawaannya adalah <strong>3 hari</strong>
+                (bisa diatur dari 1 hingga 60 hari memakai tombol <code>-</code> / <code>+</code>). Makin lama
+                pengiriman supplier, makin besar batas stok untuk mulai memesan lagi.
+              </li>
+              <li>
+                <strong>Tingkat Aman Anti-Kehabisan (Service Level):</strong> Menentukan seberapa kuat cadangan Anda
+                menahan lonjakan pembeli mendadak selama menunggu kiriman datang:
+              </li>
+            </ol>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Pilihan Tingkat Aman</th>
+                  <th>Nilai</th>
+                  <th>Arti Praktis untuk Toko</th>
+                  <th>Kapan Dipakai?</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Standar</strong></td>
+                  <td class="num-col">90%</td>
+                  <td>Cadangan sedang; modal belanja lebih hemat karena stok di gudang tidak terlalu banyak.</td>
+                  <td>Barang pelengkap yang tidak terlalu kritis jika kosong sebentar, atau barang cepat basi.</td>
+                </tr>
+                <tr>
+                  <td><strong>Aman</strong> <em>(Disarankan)</em></td>
+                  <td class="num-col">95%</td>
+                  <td>Keseimbangan terbaik antara keamanan agar tidak kehabisan dan efisiensi modal belanja.</td>
+                  <td>Sebagian besar barang kebutuhan harian yang rutin laku setiap hari.</td>
+                </tr>
+                <tr>
+                  <td><strong>Sangat Aman</strong></td>
+                  <td class="num-col">99%</td>
+                  <td>Cadangan paling tebal untuk menjaga rak hampir pasti terisi meski mendadak ramai.</td>
+                  <td>Barang utama penarik pembeli (seperti air mineral, gula, mi instan, atau bahan pokok).</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="prose">
+            <p>
+              Jangan lupa menekan tombol hitam <strong>Simpan Pengaturan Barang</strong> (atau <strong>Simpan &amp; Hitung Ulang</strong>)
+              setelah mengubah lama pengiriman atau tingkat aman agar pengaturan tersimpan permanen ke database.
+            </p>
+          </div>
+        </div>
+
+        <div id="bab-4-status" class="subsection">
+          <h3 class="subsection-title">4.2 Arti Stok Cadangan, Batas Minimum Stok, Jumlah Belanja &amp; Warna Status</h3>
+
+          <div class="grid-3">
+            <div class="sheet-frame">
+              <div class="sheet-card" style="height: 100%;">
+                <h4 style="font-size: 15.5px; margin-bottom: 6px;">Stok Cadangan (Safety Stock)</h4>
+                <p style="font-size: 14px;">
+                  Stok penyangga khusus untuk berjaga-jaga apabila tiba-tiba datang pembeli lebih ramai dari biasanya
+                  saat kiriman dari supplier masih dalam perjalanan.
+                </p>
+              </div>
+            </div>
+            <div class="sheet-frame">
+              <div class="sheet-card" style="height: 100%;">
+                <h4 style="font-size: 15.5px; margin-bottom: 6px;">Batas Minimum Stok (Reorder Point)</h4>
+                <p style="font-size: 14px;">
+                  Titik batas wajib pesan ulang. Begitu stok layak jual menyentuh atau turun di bawah angka ini, Anda
+                  harus segera memesan ke supplier supaya stok tidak habis saat menunggu pengiriman.
+                </p>
+              </div>
+            </div>
+            <div class="sheet-frame">
+              <div class="sheet-card" style="height: 100%;">
+                <h4 style="font-size: 15.5px; margin-bottom: 6px;">Jumlah yang Harus Dibeli Sekarang</h4>
+                <p style="font-size: 14px;">
+                  Saran jumlah belanja bersih agar stok cukup memenuhi perkiraan laku selama rentang hari pilihan Anda
+                  ditambah stok cadangan, setelah dikurangi stok siap pakai yang masih ada.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="sheet-frame">
+            <div class="sheet-card">
+              <h4 style="font-size: 15.5px; margin-bottom: 12px;">Arti 3 Warna Status Stok</h4>
+              <div style="display: flex; flex-direction: column; gap: 12px;">
+                <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px;">
+                  <span class="status-chip status-danger">Segera Belanja</span>
+                  <span style="font-size: 14px;">
+                    Stok layak jual sudah sama dengan atau berada di bawah <strong>batas minimum stok</strong>
+                    (<code>Stok Layak Jual &le; Batas Minimum</code>). Segera lakukan pemesanan ke supplier hari ini.
+                  </span>
+                </div>
+                <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding-top: 10px; border-top: 1px solid #f2f2f3;">
+                  <span class="status-chip status-warning">Hampir Habis / Stok Menipis</span>
+                  <span style="font-size: 14px;">
+                    Stok layak jual masih sedikit di atas batas minimum (antara <code>1&times;</code> sampai
+                    <code>1,25&times; Batas Minimum</code>). Belum darurat, namun mulai siapkan dana dan catatan pesanan.
+                  </span>
+                </div>
+                <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding-top: 10px; border-top: 1px solid #f2f2f3;">
+                  <span class="status-chip status-success">Stok Aman</span>
+                  <span style="font-size: 14px;">
+                    Stok layak jual masih di atas <code>1,25&times; Batas Minimum</code>. Persediaan di rak/gudang masih
+                    cukup aman dan belum perlu belanja mendesak.
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="bab-4-expired" class="subsection">
+          <h3 class="subsection-title">4.3 Cara Kerja Logika Multi-Batch, H-7, Urutan FEFO &amp; Peringatan Masa Simpan</h3>
+          <div class="prose">
+            <p>
+              Dalam praktik warung dan grosir, satu barang yang sama sering datang dari kiriman berbeda sehingga
+              memiliki beberapa tanggal kedaluwarsa (<strong>multi-batch / multi-kloter</strong>). Predictor menerapkan
+              4 aturan otomatis berikut untuk melindungi Anda dari salah hitung:
+            </p>
+            <ol>
+              <li>
+                <strong>Pengeluaran Otomatis Barang Kedaluwarsa:</strong> Setiap kloter dengan tanggal kedaluwarsa yang
+                sudah lewat dari tanggal hari ini otomatis dikeluarkan dari hitungan <em>Stok Layak Jual</em>. Artinya,
+                barang basi tidak pernah dianggap sebagai stok yang bisa dijual ke pembeli.
+              </li>
+              <li>
+                <strong>Indikator Kuning "Hampir Kedaluwarsa (Sisa &le; 7 Hari Lagi / H-7)":</strong> Kloter yang masih
+                layak jual tetapi tanggal kedaluwarsanya tinggal <strong>0 sampai 7 hari ke depan</strong> diberi tanda
+                peringatan kuning. Segera pindahkan kloter ini ke barisan paling depan rak atau buat promo ringan agar
+                cepat laku.
+              </li>
+              <li>
+                <strong>Simulasi Urutan Keluar Barang FEFO (<em>First Expired, First Out</em>):</strong> Sistem
+                mengasumsikan barang yang paling cepat kedaluwarsa dijual terlebih dahulu, diikuti kloter berikutnya,
+                lalu barang tanpa batas kedaluwarsa. Jika jumlah stok suatu kloter melebihi perkiraan barang laku
+                hingga tanggal kedaluwarsanya tiba, kelebihannya dicatat sebagai <strong>Risiko Hangus</strong> dan
+                tidak ikut dihitung sebagai <em>Stok Siap Pakai</em> (sehingga rekomendasi belanja tetap akurat dan
+                tidak tertipu oleh stok yang bakal basi sebelum laku).
+              </li>
+              <li>
+                <strong>Peringatan Masa Simpan Pendek (Risiko Over-Order):</strong> Jika jumlah barang yang disarankan
+                untuk dibeli terlalu besar sehingga berisiko tidak habis terjual sebelum rata-rata masa simpannya berakhir
+                (misalnya roti tawar atau yogurt segar jika dipesan sekaligus untuk 30–90 hari), muncul kotak peringatan
+                kuning yang menyarankan agar pembelian dipecah menjadi beberapa kali pengiriman dengan jumlah lebih kecil.
+              </li>
+            </ol>
+          </div>
+
+          <!-- Worked Step-by-Step Numerical Example -->
+          <div class="example-calc">
+            <p style="font-size: 15px; font-weight: 700; color: #030712;">
+              Contoh Hitungan Nyata Multi-Batch (Misal: Susu UHT Full Cream 1L)
+            </p>
+            <p style="font-size: 14px;">
+              Misalkan hari ini tanggal <strong>2026-12-01</strong>. Perkiraan laku barang adalah <strong>10 kotak/hari</strong>,
+              kebutuhan untuk <strong>14 hari</strong> = <code>140 kotak</code>, dan <strong>Stok Cadangan</strong> = <code>12 kotak</code>.
+              Di gudang ada 3 kloter tercatat:
+              <br />&bull; <strong>Kloter #1:</strong> <code>8 kotak</code>, Expired <code>2026-11-28</code> (sudah lewat!)
+              <br />&bull; <strong>Kloter #2:</strong> <code>45 kotak</code>, Expired <code>2026-12-04</code> (sisa 3 hari lagi &rarr; masuk H-7!)
+              <br />&bull; <strong>Kloter #3:</strong> <code>30 kotak</code>, Expired <code>2027-01-20</code> (masih aman)
+            </p>
+
+            <div class="example-steps">
+              <div class="example-step">
+                <p class="example-step-label">1. Stok Fisik &rarr; Layak Jual</p>
+                <p class="example-step-val">83 &minus; 8 = 75 kotak</p>
+                <p class="example-step-note">Kloter #1 (8 kotak) sudah kedaluwarsa sehingga otomatis dikeluarkan.</p>
+              </div>
+              <div class="example-step">
+                <p class="example-step-label">2. Simulasi FEFO &amp; Risiko Hangus</p>
+                <p class="example-step-val">45 &minus; 30 = 15 kotak hangus</p>
+                <p class="example-step-note">Kloter #2 tersisa 3 hari (&times; 10 laku/hari = maks 30 laku). Jadi 15 kotak berisiko hangus; 45 &minus; 15 = 30 terjual.</p>
+              </div>
+              <div class="example-step">
+                <p class="example-step-label">3. Stok Siap Pakai (Efektif)</p>
+                <p class="example-step-val">75 &minus; 15 = 60 kotak</p>
+                <p class="example-step-note">Hanya 60 kotak yang benar-benar bisa diandalkan sebelum kedaluwarsa.</p>
+              </div>
+              <div class="example-step">
+                <p class="example-step-label">4. Jumlah Harus Dibeli (14 Hari)</p>
+                <p class="example-step-val">(140 + 12) &minus; 60 = 92 kotak</p>
+                <p class="example-step-note">Sistem mencegah toko kekurangan stok akibat 15 kotak Kloter #2 yang berisiko hangus.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================== -->
+      <!-- BAB 5: LANGKAH 4 — DAFTAR BELANJA & EKSPOR                         -->
+      <!-- ================================================================== -->
+      <section
+        id="bab-5"
+        class="chapter"
+        data-chapter="5"
+        data-keywords="daftar belanja rekapitulasi prioritas urut mendesak filter ekspor excel xlsx cetak pdf laporan toko"
+      >
+        <header class="chapter-header">
+          <p class="eyebrow eyebrow-emerald">BAB 05 · LANGKAH 4 — DAFTAR BELANJA</p>
+          <h2 class="chapter-title">Melihat Daftar Belanja &amp; Mengunduh Laporan</h2>
+          <p class="chapter-intro">
+            Rangkum seluruh barang toko dalam satu tabel prioritas belanja, lalu bawa ke supplier dalam bentuk file
+            Excel atau cetakan kertas/PDF.
+          </p>
+        </header>
+
+        <div id="bab-5-prioritas" class="subsection">
+          <h3 class="subsection-title">5.1 Membaca Urutan Prioritas, Filter &amp; Hitung Ulang Massal</h3>
+          <div class="prose">
+            <p>
+              Halaman <strong>Daftar Belanja Semua Barang</strong> mengumpulkan seluruh produk dalam dataset aktif ke
+              satu layar sehingga Anda tidak perlu mengecek barang satu per satu:
+            </p>
+            <ul>
+              <li>
+                <strong>Urutan Prioritas Otomatis:</strong> Baris paling atas selalu ditempati barang berstatus
+                <strong style="color: #991b1b;">Segera Belanja</strong> (diurutkan dari jumlah pembelian terbanyak),
+                disusul <strong style="color: #92400e;">Hampir Habis</strong>, dan terakhir
+                <strong style="color: #065f46;">Stok Aman</strong>.
+              </li>
+              <li>
+                <strong>Filter Cepat &amp; Pencarian:</strong> Di bagian atas tabel tersedia tombol filter
+                <code>Semua</code>, <code>Segera Belanja</code>, <code>Hampir Habis</code>, <code>Aman</code>, serta
+                tab khusus <code>Hampir Kedaluwarsa &le; 7 Hari</code> untuk langsung memantau barang yang perlu segera
+                dipromosikan/dihabiskan. Anda juga bisa mengetik nama barang atau satuan di kotak <em>Cari nama barang...</em>.
+              </li>
+              <li>
+                <strong>Ubah Rentang Hari Langsung dari Tabel:</strong> Tersedia pilihan <code>Untuk: 1 Minggu / 2 Minggu / 1 Bulan</code>
+                maupun kotak hari kustom (<code>1–90 hari</code>) sehingga Anda bisa membandingkan anggaran belanja
+                mingguan dan bulanan seketika.
+              </li>
+              <li>
+                <strong>Klik Nama Barang &amp; Hitung Ulang Semua:</strong> Klik nama barang mana saja di tabel untuk
+                melompat ke Langkah 3 jika ingin mengubah lama pengiriman supplier barang tersebut. Gunakan tombol
+                <strong>Hitung Ulang Semua</strong> bila Anda baru memperbarui banyak pengaturan atau ingin memastikan
+                semua barang terhitung ulang dengan model terbaik terbaru.
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div id="bab-5-ekspor" class="subsection">
+          <h3 class="subsection-title">5.2 Mengunduh File Excel (<code>.xlsx</code>) dan Cetak / Simpan PDF</h3>
+          <div class="grid-2">
+            <div class="sheet-frame">
+              <div class="sheet-card" style="height: 100%;">
+                <p class="eyebrow eyebrow-emerald" style="margin-bottom: 6px;">EKSPOR EXCEL MULTI-SHEET</p>
+                <h4 style="font-size: 16px; margin-bottom: 8px;">Tombol "Ekspor Excel (.xlsx)"</h4>
+                <p style="font-size: 14px; margin-bottom: 10px;">
+                  Menghasilkan satu file Excel rapi berbahasa sehari-hari yang terdiri dari <strong>2 lembar (sheet)</strong>:
+                </p>
+                <ul style="padding-left: 18px; font-size: 14px; display: flex; flex-direction: column; gap: 6px;">
+                  <li><strong>Sheet 1 — <code>Daftar Belanja</code>:</strong> Berisi ringkasan jumlah yang harus dibeli, batas minimum stok, stok layak jual, barang kedaluwarsa yang dikeluarkan, peringatan H-7, dan status tiap barang.</li>
+                  <li><strong>Sheet 2 — <code>Rincian Perkiraan Harian</code>:</strong> Berisi proyeksi laku harian lengkap (perkiraan normal, perkiraan paling sepi, dan paling ramai) selama periode hari yang dipilih.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="sheet-frame">
+              <div class="sheet-card" style="height: 100%;">
+                <p class="eyebrow eyebrow-sky" style="margin-bottom: 6px;">ARSIP KERTAS &amp; PDF</p>
+                <h4 style="font-size: 16px; margin-bottom: 8px;">Tombol "Cetak / PDF"</h4>
+                <p style="font-size: 14px; margin-bottom: 10px;">
+                  Membuka dialog cetak browser dengan tata letak <strong>A4 Landscape</strong> yang bersih (tombol
+                  navigasi dan pencarian otomatis disembunyikan saat dicetak):
+                </p>
+                <ul style="padding-left: 18px; font-size: 14px; display: flex; flex-direction: column; gap: 6px;">
+                  <li>Menampilkan kop laporan resmi berisi <strong>Nama Toko/UMKM Anda</strong> (dari profil akun), nama catatan penjualan, tanggal hitung, dan rentang kebutuhan.</li>
+                  <li>Pilih tujuan printer untuk mencetak di kertas, atau pilih <strong>Simpan sebagai PDF</strong> / <em>Save as PDF</em> untuk dikirim via WhatsApp ke bagian belanja atau supplier.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================== -->
+      <!-- BAB 6: FAQ & PANDUAN TEKNIS SINGKAT                                -->
+      <!-- ================================================================== -->
+      <section
+        id="bab-6"
+        class="chapter"
+        data-chapter="6"
+        data-keywords="faq tanya jawab nol tutup multi batch berubah lead time kustom hari mahabarata team upi rpl probabilitas statistika dosen mahasiswa python fastapi forecast-service uvicorn npm run dev"
+      >
+        <header class="chapter-header">
+          <p class="eyebrow eyebrow-sky">BAB 06 · TANYA JAWAB &amp; REFERENSI TEKNIS</p>
+          <h2 class="chapter-title">Tanya Jawab Umum (FAQ) &amp; Panduan Teknis Singkat</h2>
+          <p class="chapter-intro">
+            Jawaban atas kendala maupun pertanyaan yang sering muncul saat memakai Predictor, serta informasi proyek
+            akademik dan panduan menjalankan server bagi mahasiswa/pengembang.
+          </p>
+        </header>
+
+        <div id="bab-6-faq" class="subsection">
+          <h3 class="subsection-title">6.1 Tanya Jawab Umum (FAQ)</h3>
+
+          <details class="accordion" open>
+            <summary>
+              <span>1. Bagaimana jika data penjualan harian ada yang bernilai 0 atau toko sempat tutup beberapa hari?</span>
+              <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </summary>
+            <div class="accordion-body">
+              <p>
+                Tidak masalah. Tanggal yang terlewat otomatis diisi <code>0</code> terjual agar kalender harian tetap
+                berurutan, dan ditandai titik kuning di grafik. Pada perhitungan persentase galat (MAPE), hari bernilai
+                0 dilewati dari penyebut agar tidak memicu pembagian dengan nol, sementara pemilihan model otomatis
+                tetap aman memakai RMSE.
+              </p>
+            </div>
+          </details>
+
+          <details class="accordion">
+            <summary>
+              <span>2. Bagaimana cara mencatat 1 produk yang memiliki beberapa tanggal kedaluwarsa berbeda?</span>
+              <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </summary>
+            <div class="accordion-body">
+              <p>
+                Di file Excel/CSV, tulis beberapa baris dengan <code>Nama_Produk</code> yang sama persis, lalu isi
+                <code>Stok_Saat_Ini</code> dan <code>Expired</code> sesuai masing-masing kloter. Untuk baris kloter
+                tambahan di tanggal yang sama, <code>Jumlah_Terjual</code> bisa diisi <code>0</code> agar angka
+                penjualan harian tidak terhitung ganda—sistem otomatis menjumlahkan penjualan harian sambil menjaga
+                masing-masing kloter tetap terpisah.
+              </p>
+            </div>
+          </details>
+
+          <details class="accordion">
+            <summary>
+              <span>3. Mengapa angka Rekomendasi Jumlah Belanja bisa berubah saat Lead Time atau Jumlah Hari diubah?</span>
+              <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </summary>
+            <div class="accordion-body">
+              <p>
+                Saat Anda memperpanjang <strong>jumlah hari perkiraan</strong> (misal dari 14 hari menjadi 45 hari),
+                total barang yang harus disiapkan ikut bertambah. Sementara saat Anda menaikkan <strong>Lama Barang Dikirim
+                Supplier (Lead Time)</strong> atau memilih <strong>Tingkat Aman 99%</strong>, nilai <em>Stok Cadangan</em>
+                (&#x2308; Z &times; &sigma;<sub>e</sub> &times; &radic;L &#x2309;) dan <em>Batas Minimum Stok</em> naik
+                untuk melindungi toko selama barang masih di perjalanan—yang otomatis ikut menyesuaikan rekomendasi belanja.
+              </p>
+            </div>
+          </details>
+
+          <details class="accordion">
+            <summary>
+              <span>4. Bagaimana jika suatu barang tidak punya tanggal kedaluwarsa sama sekali?</span>
+              <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </summary>
+            <div class="accordion-body">
+              <p>
+                Cukup kosongkan sel pada kolom <code>Expired</code> (atau isi tanda <code>-</code>). Barang tersebut
+                akan diberi status <em>Tanpa Expired</em>, tidak pernah dikurangi karena kedaluwarsa, dan tidak akan
+                memunculkan peringatan masa simpan pendek.
+              </p>
+            </div>
+          </details>
+
+          <details class="accordion">
+            <summary>
+              <span>5. Apakah semua 8 produk Data Sampel langsung terhitung tanpa menunggu lama?</span>
+              <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </summary>
+            <div class="accordion-body">
+              <p>
+                Ya. Begitu Data Sampel dimuat atau file diunggah, sistem langsung menghitung perkiraan awal 14 hari untuk
+                seluruh barang sehingga halaman Langkah 2, 3, dan 4 langsung terisi dan bisa dijelajahi seketika.
+              </p>
+            </div>
+          </details>
+
+          <details class="accordion">
+            <summary>
+              <span>6. Mengapa di Detail Teknis kadang tertulis "Python FastAPI" dan kadang "TypeScript Cadangan"?</span>
+              <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </summary>
+            <div class="accordion-body">
+              <p>
+                Secara bawaan, backend mengirim data penjualan ke layanan Python <strong>FastAPI</strong> (<code>statsmodels</code>
+                &amp; <code>pmdarima</code>) untuk menghitung Auto-ARIMA dan Holt-Winters. Namun apabila layanan Python
+                belum dijalankan di komputer server atau mengalami <em>timeout</em>, backend otomatis beralih ke mesin
+                perhitungan cadangan TypeScript agar pemilik toko tetap mendapat hasil tanpa error.
+              </p>
+            </div>
+          </details>
+
+          <details class="accordion">
+            <summary>
+              <span>7. Bagaimana cara mengganti nama warung yang tercetak di kop PDF dan file Excel?</span>
+              <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </summary>
+            <div class="accordion-body">
+              <p>
+                Klik ikon profil bulat di pojok kanan atas layar, lalu pilih <strong>Ubah Profil Toko</strong>. Ketik
+                nama pemilik dan nama toko/warung yang benar, lalu simpan. Nama baru tersebut langsung digunakan di
+                kop laporan Cetak/PDF maupun header Excel.
+              </p>
+            </div>
+          </details>
+        </div>
+
+        <div id="bab-6-akademik" class="subsection">
+          <h3 class="subsection-title">6.2 Profil Akademik &amp; Panduan Menjalankan Server (Untuk Mahasiswa / Pengembang)</h3>
+
+          <div class="sheet-frame">
+            <div class="sheet-grid grid-2">
+              <div class="sheet-card">
+                <p class="eyebrow eyebrow-pink" style="margin-bottom: 6px;">TIM PENGEMBANG · MAHABARATA TEAM</p>
+                <h4 style="font-size: 16px; margin-bottom: 10px;">
+                  Mata Kuliah Probabilitas dan Statistika — Prodi Rekayasa Perangkat Lunak, UPI
+                </h4>
+                <div class="table-wrap">
+                  <table style="min-width: 0;">
+                    <thead>
+                      <tr>
+                        <th>Nama Lengkap</th>
+                        <th>NIM / Status</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><strong>Haidar Atqiya Rahman</strong></td>
+                        <td class="mono">2410511</td>
+                      </tr>
+                      <tr>
+                        <td><strong>Fadhil Anwar Ahsani</strong></td>
+                        <td class="mono">2407136</td>
+                      </tr>
+                      <tr>
+                        <td><strong>Vasya Thabarani</strong></td>
+                        <td class="mono">2403152</td>
+                      </tr>
+                      <tr>
+                        <td><strong>Muh. Asriadi AM, S.Pd., M.Pd.</strong></td>
+                        <td>Dosen Pengampu</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div class="sheet-card" style="display: flex; flex-direction: column; gap: 10px;">
+                <p class="eyebrow eyebrow-emerald">MENJALANKAN SERVER &amp; LAYANAN PYTHON</p>
+                <h4 style="font-size: 16px;">Dua Terminal Pengembangan Lokal</h4>
+                <p style="font-size: 13.5px;">
+                  Pastikan PostgreSQL, <code>.env</code>, dan skema Drizzle sudah siap, lalu jalankan layanan Python
+                  FastAPI dan server web Express/Vite:
+                </p>
+                <pre><code># Terminal 1 — Microservice Python FastAPI (port 8000)
+python3 -m venv forecast-service/.venv
+source forecast-service/.venv/bin/activate
+pip install -r forecast-service/requirements.txt
+npm run dev:python
+# atau: uvicorn main:app --app-dir forecast-service --host 127.0.0.1 --port 8000
+
+# Terminal 2 — Server Utama Express + Vite (port 3000)
+npm install
+npx drizzle-kit push --config=src/db/drizzle.config.ts
+npm run dev</code></pre>
+                <p style="font-size: 13px; color: #4a5565;">
+                  Endpoint pemeriksaan layanan Python tersedia di <code>GET http://127.0.0.1:8000/health</code> dan
+                  <code>POST http://127.0.0.1:8000/forecast</code>. Aplikasi web diakses di <code>http://localhost:3000</code>.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <details class="accordion">
+            <summary>
+              <span>Referensi Cepat Rumus Statistika yang Digunakan Aplikasi</span>
+              <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </summary>
+            <div class="accordion-body">
+              <ul style="padding-left: 18px; display: flex; flex-direction: column; gap: 6px;">
+                <li><strong>Pemilihan Model Otomatis:</strong> Membandingkan <code>Auto-ARIMA (p,d,q)</code> dan <code>ETS (Holt-Winters)</code>, lalu memilih model dengan <code>RMSE</code> terkecil.</li>
+                <li><strong>Interval Kepercayaan Harian:</strong> <code>CI_&gamma; = &ycirc;_(T0+h) &plusmn; Z_&gamma; &times; &sigma;_h</code> dengan <code>&sigma;_h = &sigma;_residual &times; &radic;h</code>, <code>Z_80% = 1,28</code>, dan <code>Z_95% = 1,96</code>.</li>
+                <li><strong>Safety Stock (Stok Cadangan):</strong> <code>SS = &lceil; Z_&alpha; &times; &sigma;_e &times; &radic;L &rceil;</code> (dengan <code>Z_90% = 1,28</code>, <code>Z_95% = 1,65</code>, <code>Z_99% = 2,33</code>).</li>
+                <li><strong>Reorder Point (Batas Minimum Stok):</strong> <code>ROP = &lceil; Permintaan selama L hari + SS &rceil;</code>.</li>
+                <li><strong>Rekomendasi Jumlah Belanja:</strong> <code>Q_order = max(0, &lceil; Perkiraan laku H hari + SS &minus; S_efektif &rceil;)</code>.</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Footer -->
+  <footer class="page-footer no-print">
+    <span>Predictor Manual Book v1.0.0 · Mahabarata Team — Prodi Rekayasa Perangkat Lunak, UPI</span>
+    <a href="#atas" class="btn" style="text-decoration: none;">Kembali ke Atas</a>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

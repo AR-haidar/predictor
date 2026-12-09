@@ -705,6 +705,20 @@ export function PrediksiPage({
                   <p className="text-xs font-mono text-[#4a5565] break-words">
                     {forecast.modelDetail}
                   </p>
+                  <p className="pt-1 text-[11px] font-mono text-[#4a5565]">
+                    Mesin:{' '}
+                    <span
+                      className={
+                        forecast.engineSource === 'python-service'
+                          ? 'text-[#065f46] font-semibold'
+                          : 'text-[#6a7282] font-semibold'
+                      }
+                    >
+                      {forecast.engineSource === 'python-service'
+                        ? 'Python FastAPI (statsmodels / pmdarima)'
+                        : 'TypeScript Cadangan (Fallback)'}
+                    </span>
+                  </p>
                 </div>
 
                 <div className="bg-white border border-[#f2f2f3] rounded-xl p-4 space-y-1">

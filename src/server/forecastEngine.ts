@@ -1,5 +1,7 @@
+import { z } from 'zod';
 import type {
   AggregationMode,
+  ForecastEngineSource,
   ForecastMethodUsed,
   ForecastPoint,
   ForecastSelectionMode,
@@ -736,10 +738,203 @@ export interface ComputedForecastOutput {
   residualStd: number;
   modelDetail: string;
   usedFallback: boolean;
+  engineSource: ForecastEngineSource;
   arimaMetrics: { mape: number; rmse: number; detail: string };
   etsMetrics: { mape: number; rmse: number; detail: string };
   points: ForecastPoint[];
   dailyPoints: ForecastPoint[];
+}
+
+const DEFAULT_PYTHON_FORECAST_URL = 'http://127.0.0.1:8000';
+const DEFAULT_PYTHON_TIMEOUT_MS = 15000;
+
+const pythonForecastResponseSchema = z.object({
+  methodUsed: z.enum(['ARIMA', 'ETS']),
+  selectionMode: z.enum(['AUTO', 'ARIMA', 'ETS']).optional(),
+  horizonDays: z.number().int().positive().optional(),
+  mape: z.number().finite(),
+  rmse: z.number().finite(),
+  altRmse: z.number().finite(),
+  residualStd: z.number().finite(),
+  modelDetail: z.string().min(1),
+  usedFallback: z.boolean().optional().default(false),
+  arimaMetrics: z.object({
+    mape: z.number().finite(),
+    rmse: z.number().finite(),
+    detail: z.string(),
+  }),
+  etsMetrics: z.object({
+    mape: z.number().finite(),
+    rmse: z.number().finite(),
+    detail: z.string(),
+  }),
+  points: z
+    .array(
+      z.object({
+        date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+        forecast: z.number().finite(),
+        lower80: z.number().finite(),
+        upper80: z.number().finite(),
+        lower95: z.number().finite(),
+        upper95: z.number().finite(),
+      })
+    )
+    .min(1),
+});
+
+function getPythonForecastConfig(): { url: string | null; timeoutMs: number } {
+  const rawUrl = (process.env.PYTHON_FORECAST_URL ?? DEFAULT_PYTHON_FORECAST_URL).trim();
+  const normalized = rawUrl.replace(/\/+$/, '');
+  const disabled =
+    !normalized ||
+    normalized.toLowerCase() === 'disabled' ||
+    normalized.toLowerCase() === 'off' ||
+    normalized.toLowerCase() === 'none';
+
+  const rawTimeout = Number(process.env.PYTHON_FORECAST_TIMEOUT_MS);
+  const timeoutMs =
+    Number.isFinite(rawTimeout) && rawTimeout >= 500
+      ? Math.min(120_000, Math.round(rawTimeout))
+      : DEFAULT_PYTHON_TIMEOUT_MS;
+
+  return {
+    url: disabled ? null : normalized,
+    timeoutMs,
+  };
+}
+
+export async function isPythonForecastReachable(): Promise<boolean> {
+  const { url, timeoutMs } = getPythonForecastConfig();
+  if (!url) return false;
+  try {
+    const res = await fetch(`${url}/health`, {
+      method: 'GET',
+      signal: AbortSignal.timeout(Math.min(timeoutMs, 2500)),
+    });
+    // Only treat connection/network errors or 5xx/408 as unreachable; 404 still allows /forecast probe
+    return res.ok || res.status === 404;
+  } catch {
+    return false;
+  }
+}
+
+export async function runForecastWithPythonFallback(
+  history: SalesPoint[],
+  options: {
+    selectionMode: ForecastSelectionMode;
+    aggregation: AggregationMode;
+    horizonDays: HorizonDays;
+    referenceDate?: string;
+    productLabel?: string;
+    skipPythonProbe?: boolean;
+  }
+): Promise<ComputedForecastOutput> {
+  const sorted = [...history].sort((a, b) => a.saleDate.localeCompare(b.saleDate));
+  const label = options.productLabel ?? 'unknown';
+  const { url, timeoutMs } = getPythonForecastConfig();
+
+  if (options.skipPythonProbe || !url || sorted.length === 0) {
+    const reason = !url
+      ? 'python-url-disabled'
+      : sorted.length === 0
+        ? 'empty-history'
+        : 'batch-service-unreachable';
+    const fallback = runForecastEngine(sorted, options);
+    console.info(
+      `[Forecast] source=ts-fallback product="${label}" mode=${options.selectionMode} method=${fallback.methodUsed} horizon=${options.horizonDays} rmse=${fallback.rmse} reason=${reason}`
+    );
+    return fallback;
+  }
+
+  try {
+    const res = await fetch(`${url}/forecast`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+      },
+      body: JSON.stringify({
+        history: sorted.map((p) => ({
+          date: p.saleDate,
+          qty: Math.max(0, Number(p.qtySold) || 0),
+        })),
+        horizonDays: options.horizonDays,
+        selectionMode: options.selectionMode,
+        referenceDate: options.referenceDate,
+      }),
+      signal: AbortSignal.timeout(timeoutMs),
+    });
+
+    if (!res.ok) {
+      throw new Error(`HTTP ${res.status}`);
+    }
+
+    const rawJson: unknown = await res.json();
+    const parsed = pythonForecastResponseSchema.safeParse(rawJson);
+    if (!parsed.success) {
+      throw new Error('Invalid response schema from Python forecast service');
+    }
+
+    const py = parsed.data;
+    const dailyPoints: ForecastPoint[] = py.points.slice(0, options.horizonDays).map((pt) => ({
+      date: pt.date,
+      label: formatShortDateId(pt.date),
+      predicted: round2(Math.max(0, pt.forecast)),
+      lower80: round2(Math.max(0, pt.lower80)),
+      upper80: round2(Math.max(0, pt.upper80)),
+      lower95: round2(Math.max(0, pt.lower95)),
+      upper95: round2(Math.max(0, pt.upper95)),
+    }));
+
+    if (dailyPoints.length !== options.horizonDays) {
+      throw new Error(
+        `Point count mismatch (expected ${options.horizonDays}, got ${dailyPoints.length})`
+      );
+    }
+
+    const points =
+      options.aggregation === 'weekly'
+        ? aggregateForecastWeekly(dailyPoints)
+        : dailyPoints;
+
+    const output: ComputedForecastOutput = {
+      methodUsed: py.methodUsed,
+      selectionMode: options.selectionMode,
+      aggregation: options.aggregation,
+      horizonDays: options.horizonDays,
+      mape: round2(Math.max(0, py.mape)),
+      rmse: round2(Math.max(0, py.rmse)),
+      altRmse: round2(Math.max(0, py.altRmse)),
+      residualStd: round2(Math.max(0, py.residualStd)),
+      modelDetail: py.modelDetail,
+      usedFallback: Boolean(py.usedFallback),
+      engineSource: 'python-service',
+      arimaMetrics: {
+        mape: round2(Math.max(0, py.arimaMetrics.mape)),
+        rmse: round2(Math.max(0, py.arimaMetrics.rmse)),
+        detail: py.arimaMetrics.detail,
+      },
+      etsMetrics: {
+        mape: round2(Math.max(0, py.etsMetrics.mape)),
+        rmse: round2(Math.max(0, py.etsMetrics.rmse)),
+        detail: py.etsMetrics.detail,
+      },
+      points,
+      dailyPoints,
+    };
+
+    console.info(
+      `[Forecast] source=python-service product="${label}" mode=${options.selectionMode} method=${output.methodUsed} (${output.modelDetail}) horizon=${options.horizonDays} rmse=${output.rmse}`
+    );
+    return output;
+  } catch (error: unknown) {
+    const reason = error instanceof Error ? error.message : String(error);
+    const fallback = runForecastEngine(sorted, options);
+    console.warn(
+      `[Forecast] source=ts-fallback product="${label}" mode=${options.selectionMode} method=${fallback.methodUsed} horizon=${options.horizonDays} rmse=${fallback.rmse} reason="${reason}"`
+    );
+    return fallback;
+  }
 }
 
 export function runForecastEngine(
@@ -817,6 +1012,7 @@ export function runForecastEngine(
     residualStd: chosen.residualStd,
     modelDetail: chosen.detail,
     usedFallback: Boolean(chosen.usedFallback),
+    engineSource: 'ts-fallback',
     arimaMetrics: {
       mape: arimaFit.mape,
       rmse: arimaFit.rmse,

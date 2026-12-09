@@ -25,8 +25,10 @@ import {
 } from '../shared/types.ts';
 import {
   aggregateForecastWeekly,
-  runForecastEngine,
+  isPythonForecastReachable,
+  runForecastWithPythonFallback,
   todayIso,
+  type ComputedForecastOutput,
 } from '../server/forecastEngine.ts';
 import {
   classifyBatchStatus,
@@ -64,6 +66,8 @@ function toForecastResult(row: typeof forecasts.$inferSelect): ForecastResult {
     residualStd: Number(row.residualStd),
     modelDetail: payload.modelDetail ?? row.methodUsed,
     usedFallback: Boolean(payload.usedFallback),
+    engineSource:
+      payload.engineSource === 'python-service' ? 'python-service' : 'ts-fallback',
     arimaMetrics: payload.arimaMetrics ?? {
       mape: Number(row.mape),
       rmse: Number(row.rmse),
@@ -223,6 +227,23 @@ export async function saveImportedDataset(
   referenceDate = todayIso()
 ): Promise<DatasetDetailResponse> {
   try {
+    // Pre-compute initial 14-day forecasts BEFORE opening the PostgreSQL transaction
+    // so HTTP calls to the Python microservice never hold DB locks/connections open.
+    const pythonReachable =
+      spec.products.length > 1 ? await isPythonForecastReachable() : true;
+    const precomputedByIndex: ComputedForecastOutput[] = await Promise.all(
+      spec.products.map((p) =>
+        runForecastWithPythonFallback(p.sales, {
+          selectionMode: 'AUTO',
+          aggregation: 'daily',
+          horizonDays: 14,
+          referenceDate,
+          productLabel: p.name,
+          skipPythonProbe: !pythonReachable,
+        })
+      )
+    );
+
     const insertedDatasetId = await db.transaction(async (tx) => {
       const [ds] = await tx
         .insert(datasets)
@@ -237,7 +258,8 @@ export async function saveImportedDataset(
         })
         .returning();
 
-      for (const p of spec.products) {
+      for (let pIdx = 0; pIdx < spec.products.length; pIdx++) {
+        const p = spec.products[pIdx];
         const [prod] = await tx
           .insert(products)
           .values({
@@ -278,14 +300,7 @@ export async function saveImportedDataset(
           );
         }
 
-        // Pre-compute initial default forecast (AUTO, daily, 14 days) so steps 2-4 are immediately populated
-        const fc = runForecastEngine(p.sales, {
-          selectionMode: 'AUTO',
-          aggregation: 'daily',
-          horizonDays: 14,
-          referenceDate,
-        });
-
+        const fc = precomputedByIndex[pIdx];
         await tx.insert(forecasts).values({
           productId: prod.id,
           methodUsed: fc.methodUsed,
@@ -303,6 +318,7 @@ export async function saveImportedDataset(
             arimaMetrics: fc.arimaMetrics,
             etsMetrics: fc.etsMetrics,
             usedFallback: fc.usedFallback,
+            engineSource: fc.engineSource,
           },
         });
       }
@@ -618,11 +634,12 @@ export async function runAndSaveProductForecast(
   if (!owned) return null;
 
   try {
-    const computed = runForecastEngine(owned.sales, {
+    const computed = await runForecastWithPythonFallback(owned.sales, {
       selectionMode: params.selectionMode,
       aggregation: params.aggregation,
       horizonDays: params.horizonDays,
       referenceDate: params.referenceDate ?? todayIso(),
+      productLabel: owned.product.name,
     });
 
     const [saved] = await db
@@ -644,6 +661,7 @@ export async function runAndSaveProductForecast(
           arimaMetrics: computed.arimaMetrics,
           etsMetrics: computed.etsMetrics,
           usedFallback: computed.usedFallback,
+          engineSource: computed.engineSource,
         },
       })
       .returning();
@@ -707,11 +725,12 @@ export async function ensureForecastForHorizon(
 
   try {
     const mode = preferredMode ?? existingForecasts[0]?.selectionMode ?? 'AUTO';
-    const computed = runForecastEngine(sales, {
+    const computed = await runForecastWithPythonFallback(sales, {
       selectionMode: mode,
       aggregation: 'daily',
       horizonDays,
       referenceDate,
+      productLabel: `product#${productId}`,
     });
 
     const [saved] = await db
@@ -736,6 +755,7 @@ export async function ensureForecastForHorizon(
           arimaMetrics: computed.arimaMetrics,
           etsMetrics: computed.etsMetrics,
           usedFallback: computed.usedFallback,
+          engineSource: computed.engineSource,
         },
       })
       .returning();

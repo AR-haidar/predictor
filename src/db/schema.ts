@@ -28,6 +28,7 @@ export interface ForecastPayloadJson {
   arimaMetrics: { mape: number; rmse: number; detail: string };
   etsMetrics: { mape: number; rmse: number; detail: string };
   usedFallback: boolean;
+  engineSource?: 'python-service' | 'ts-fallback';
 }
 
 export const users = pgTable('users', {

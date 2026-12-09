@@ -8,6 +8,7 @@ export type PageKey =
 
 export type ForecastMethodUsed = 'ARIMA' | 'ETS';
 export type ForecastSelectionMode = 'AUTO' | 'ARIMA' | 'ETS';
+export type ForecastEngineSource = 'python-service' | 'ts-fallback';
 export type AggregationMode = 'daily' | 'weekly';
 export type HorizonDays = number;
 export type ServiceLevelValue = 0.9 | 0.95 | 0.99;
@@ -96,6 +97,7 @@ export interface ForecastResult {
   residualStd: number;
   modelDetail: string;
   usedFallback: boolean;
+  engineSource?: ForecastEngineSource;
   arimaMetrics: { mape: number; rmse: number; detail: string };
   etsMetrics: { mape: number; rmse: number; detail: string };
   points: ForecastPoint[];

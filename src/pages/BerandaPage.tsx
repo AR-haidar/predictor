@@ -90,9 +90,9 @@ export function BerandaPage({ onStartAnalysis, onNavigate }: BerandaPageProps) {
       <section aria-labelledby="hero-heading" className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-start pt-2">
         <div className="lg:col-span-7 space-y-7">
           <div className="space-y-4">
-            <p className="eyebrow-mono text-[#00a6f4]">
+            {/* <p className="eyebrow-mono text-[#00a6f4]">
               CATATAN STOK &amp; BELANJA UMKM · V1.0.0
-            </p>
+            </p> */}
             <h1
               id="hero-heading"
               className="text-[2.25rem] sm:text-[3.1rem] lg:text-[3.45rem] font-semibold tracking-[-0.04em] text-[#030712] leading-[1.06]"

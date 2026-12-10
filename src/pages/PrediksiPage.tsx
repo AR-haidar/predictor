@@ -263,14 +263,14 @@ export function PrediksiPage({
       {/* Page Header */}
       <header className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 pb-6 border-b border-[#f2f2f3]">
         <div className="space-y-2">
-          <p className="eyebrow-mono text-[#f6339a]">LANGKAH 02 / PERKIRAAN LAKU</p>
+          {/* <p className="eyebrow-mono text-[#f6339a]">LANGKAH 02 / PERKIRAAN LAKU</p> */}
           <h1 className="text-3xl sm:text-[2.4rem] font-semibold tracking-[-0.03em] text-[#030712] leading-tight">
-            Perkiraan Barang Laku
+            Prediksi Penjualan
           </h1>
           <p className="text-[15px] sm:text-[16px] text-[#364153] max-w-2xl leading-relaxed">
-            Pilih nama barang dan jangka waktunya. Predictor otomatis memilihkan cara hitung yang
-            paling cocok dengan kebiasaan penjualan di toko Anda.
+            Lihat berapa estimasi penjualan dalam rentang waktu tertentu.
           </p>
+         
         </div>
 
         <button
@@ -528,17 +528,7 @@ export function PrediksiPage({
             </div>
           )}
 
-          {/* Friendly 1-Line Reading Guide */}
-          <div className="flex items-start gap-2.5 text-[14px] text-[#4a5565] pt-1">
-            <Info className="w-4 h-4 text-[#00598a] shrink-0 mt-1" aria-hidden="true" />
-            <p className="leading-relaxed">
-              <strong>Cara membaca:</strong> Garis{' '}
-              <strong className="text-[#00598a]">biru</strong> adalah catatan penjualan kemarin,
-              garis <strong className="text-[#0b7a55]">hijau tebal</strong> adalah perkiraan laku ke
-              depan, dan area hijau lembut adalah perkiraan paling sepi sampai paling ramai. Titik
-              kuning menandakan tanggal toko tutup yang otomatis dihitung 0 terjual.
-            </p>
-          </div>
+         
         </div>
       </section>
 
@@ -615,154 +605,7 @@ export function PrediksiPage({
         </section>
       )}
 
-      {/* Collapsed Academic / Technical Details Accordion */}
-      {forecast && (
-        <section aria-labelledby="academic-details-heading">
-          <details className="group rounded-2xl border border-[#f2f2f3] bg-[#fafafa]">
-            <summary className="flex items-center justify-between gap-4 px-5 sm:px-6 py-4 cursor-pointer select-none min-h-[54px] hover:bg-[#f2f2f3]/60 rounded-2xl transition-colors">
-              <span className="inline-flex items-center gap-2.5 text-[14px] font-medium text-[#4a5565] group-hover:text-[#030712]">
-                <GraduationCap className="w-4 h-4 text-[#6a7282] shrink-0" aria-hidden="true" />
-                <span id="academic-details-heading">
-                  Lihat Detail Teknis (Untuk Mahasiswa/Dosen) — Metode, MAPE, RMSE &amp; CI 95%
-                </span>
-              </span>
-              <ChevronDown
-                className="w-4 h-4 text-[#6a7282] shrink-0 transition-transform duration-200 group-open:rotate-180"
-                aria-hidden="true"
-              />
-            </summary>
-
-            <div className="px-5 sm:px-6 pb-6 pt-4 border-t border-[#f2f2f3] space-y-5">
-              {/* Method Override Segmented Controls (NO native <select>) */}
-              <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-                <div className="space-y-1.5">
-                  <p className="text-[13px] font-semibold text-[#030712]">
-                    Pilihan Metode Peramalan (Mode Bawaan: Otomatis RMSE Terkecil)
-                  </p>
-                  <div className="inline-flex flex-wrap items-center gap-1.5">
-                    {(
-                      [
-                        { value: 'AUTO', label: 'Otomatis Terbaik' },
-                        { value: 'ARIMA', label: 'Auto-ARIMA' },
-                        { value: 'ETS', label: 'ETS (Holt-Winters)' },
-                      ] as const
-                    ).map((m) => (
-                      <button
-                        key={m.value}
-                        type="button"
-                        disabled={running}
-                        onClick={() => {
-                          setSelectionMode(m.value);
-                          void runForecast({ selectionMode: m.value });
-                        }}
-                        className={`px-3.5 py-2 rounded-full text-[13px] font-medium border min-h-[38px] transition-colors ${
-                          selectionMode === m.value
-                            ? 'bg-black text-white border-black font-semibold'
-                            : 'bg-white text-[#364153] border-[#d9dadc] hover:border-[#030712]'
-                        }`}
-                      >
-                        {m.label}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="flex flex-wrap items-center gap-4">
-                  <label className="inline-flex items-center gap-2 text-[13px] font-medium text-[#364153] cursor-pointer select-none min-h-[38px]">
-                    <input
-                      type="checkbox"
-                      checked={showCi95}
-                      onChange={(e) => setShowCi95(e.target.checked)}
-                      className="w-4 h-4 accent-[#030712] rounded"
-                    />
-                    <span>Tampilkan pita ekstrem CI 95% di grafik</span>
-                  </label>
-
-                  <button
-                    type="button"
-                    disabled={running}
-                    onClick={() => void runForecast()}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white border border-[#d9dadc] hover:border-[#030712] text-[13px] font-medium text-[#030712] min-h-[38px]"
-                  >
-                    <RefreshCw
-                      className={`w-3.5 h-3.5 ${running ? 'animate-spin' : ''}`}
-                      aria-hidden="true"
-                    />
-                    <span>Hitung Ulang</span>
-                  </button>
-                </div>
-              </div>
-
-              {/* Technical Statistical Metrics */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-                <div className="bg-white border border-[#f2f2f3] rounded-xl p-4 space-y-1">
-                  <p className="font-mono text-[11px] uppercase tracking-wider text-[#6a7282]">
-                    Model Terpilih
-                  </p>
-                  <p className="text-lg font-semibold text-[#030712]">
-                    {forecast.methodUsed === 'ARIMA' ? 'Auto-ARIMA' : 'ETS'}
-                  </p>
-                  <p className="text-xs font-mono text-[#4a5565] break-words">
-                    {forecast.modelDetail}
-                  </p>
-                  <p className="pt-1 text-[11px] font-mono text-[#4a5565]">
-                    Mesin:{' '}
-                    <span
-                      className={
-                        forecast.engineSource === 'python-service'
-                          ? 'text-[#065f46] font-semibold'
-                          : 'text-[#6a7282] font-semibold'
-                      }
-                    >
-                      {forecast.engineSource === 'python-service'
-                        ? 'Python FastAPI (statsmodels / pmdarima)'
-                        : 'TypeScript Cadangan (Fallback)'}
-                    </span>
-                  </p>
-                </div>
-
-                <div className="bg-white border border-[#f2f2f3] rounded-xl p-4 space-y-1">
-                  <p className="font-mono text-[11px] uppercase tracking-wider text-[#6a7282]">
-                    MAPE
-                  </p>
-                  <p className="text-lg font-semibold font-mono tabular-nums text-[#030712]">
-                    {formatDecimal(forecast.mape, 2)}%
-                  </p>
-                  <p className="text-xs font-mono text-[#6a7282] tabular-nums">
-                    ARIMA: {formatDecimal(forecast.arimaMetrics.mape, 2)}% · ETS:{' '}
-                    {formatDecimal(forecast.etsMetrics.mape, 2)}%
-                  </p>
-                </div>
-
-                <div className="bg-white border border-[#f2f2f3] rounded-xl p-4 space-y-1">
-                  <p className="font-mono text-[11px] uppercase tracking-wider text-[#6a7282]">
-                    RMSE ({activeProduct.unit})
-                  </p>
-                  <p className="text-lg font-semibold font-mono tabular-nums text-[#030712]">
-                    {formatDecimal(forecast.rmse, 2)}
-                  </p>
-                  <p className="text-xs font-mono text-[#6a7282] tabular-nums">
-                    ARIMA: {formatDecimal(forecast.arimaMetrics.rmse, 2)} · ETS:{' '}
-                    {formatDecimal(forecast.etsMetrics.rmse, 2)}
-                  </p>
-                </div>
-
-                <div className="bg-white border border-[#f2f2f3] rounded-xl p-4 space-y-1">
-                  <p className="font-mono text-[11px] uppercase tracking-wider text-[#6a7282]">
-                    σ Residual
-                  </p>
-                  <p className="text-lg font-semibold font-mono tabular-nums text-[#030712]">
-                    {formatDecimal(forecast.residualStd, 2)} {activeProduct.unit}
-                  </p>
-                  <p className="text-xs text-[#6a7282]">
-                    CI 80% (Z=1,28) · CI 95% (Z=1,96)
-                  </p>
-                </div>
-              </div>
-            </div>
-          </details>
-        </section>
-      )}
+     
     </article>
   );
 }

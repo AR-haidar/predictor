@@ -163,7 +163,7 @@ export function RekapitulasiPage({
       <article className="max-w-xl mx-auto py-8">
         <div className="sheet-frame rounded-2xl">
           <div className="bg-white rounded-xl p-8 sm:p-12 text-center space-y-5">
-            <p className="eyebrow-mono text-[#e12afb]">LANGKAH 04 / DAFTAR BELANJA</p>
+            {/* <p className="eyebrow-mono text-[#e12afb]">LANGKAH 04 / DAFTAR BELANJA</p> */}
             <h1 className="text-2xl font-semibold text-[#030712]">Daftar Belanja Toko</h1>
             <p className="text-[15px] text-[#4a5565] leading-relaxed">
               Belum ada catatan penjualan aktif. Unggah file penjualan Anda atau coba data contoh
@@ -206,16 +206,12 @@ export function RekapitulasiPage({
       {/* Screen Header & Actions */}
       <header className="no-print flex flex-col lg:flex-row lg:items-end lg:justify-between gap-5 pb-6 border-b border-[#f2f2f3]">
         <div className="space-y-2">
-          <p className="eyebrow-mono text-[#e12afb]">LANGKAH 04 / DAFTAR BELANJA</p>
+          {/* <p className="eyebrow-mono text-[#e12afb]">LANGKAH 04 / DAFTAR BELANJA</p> */}
           <h1 className="text-3xl sm:text-[2.4rem] font-semibold tracking-[-0.03em] text-[#030712] leading-tight">
-            Daftar Belanja Semua Barang
+            Rekapitulasi Belanja
           </h1>
           <p className="text-[15px] sm:text-[16px] text-[#364153] max-w-2xl leading-relaxed">
-            Diurutkan otomatis dari yang paling mendesak (
-            <strong className="text-[#991b1b]">Segera Belanja</strong> →{' '}
-            <strong className="text-[#92400e]">Hampir Habis</strong> →{' '}
-            <strong className="text-[#065f46]">Stok Aman</strong>) lengkap dengan info barang yang
-            hampir kedaluwarsa.
+            Diurutkan otomatis dari yang paling mendesak
           </p>
         </div>
 

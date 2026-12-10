@@ -205,9 +205,9 @@ export function Layout({
               <span className="text-[18px] font-bold tracking-[-0.03em] text-[#030712]">
                 Predictor
               </span>
-              <span className="hidden sm:inline font-mono text-[11px] font-medium text-[#6a7282] bg-[#fafafa] border border-[#f2f2f3] rounded-md px-1.5 py-0.5 tabular-nums">
+              {/* <span className="hidden sm:inline font-mono text-[11px] font-medium text-[#6a7282] bg-[#fafafa] border border-[#f2f2f3] rounded-md px-1.5 py-0.5 tabular-nums">
                 v1.0.0
-              </span>
+              </span> */}
             </button>
 
             {/* Zone 2: Desktop Unified 3-Link Primary Navigation */}
@@ -570,7 +570,7 @@ export function Layout({
           </main>
 
           {/* Clean Hairline-Ruled Footer (Preserves user's manual simplified layout) */}
-          <footer className="no-print bg-white border-t border-[#f2f2f3] mt-auto">
+          {/* <footer className="no-print bg-white border-t border-[#f2f2f3] mt-auto">
             <div className="px-4 sm:px-6 lg:px-8 py-10">
               <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
                 <div className="md:col-span-5 space-y-3">
@@ -625,7 +625,7 @@ export function Layout({
                 </div>
               </div>
             </div>
-          </footer>
+          </footer> */}
         </div>
 
         {/* Right Slim Diagonal Gutter Hatch (Ultra-wide only) */}

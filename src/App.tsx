@@ -36,32 +36,32 @@ const VALID_PAGES: PageKey[] = [
 
 const PAGE_META: Record<PageKey, { title: string; description: string }> = {
   beranda: {
-    title: 'Beranda — Predictor | Perkiraan Laku & Atur Stok UMKM',
+    title: 'Beranda',
     description:
       'Aplikasi sederhana untuk membantu pemilik warung, toko kelontong, dan grosir memperkirakan barang laku, mengecek tanggal kedaluwarsa, dan menyiapkan daftar belanja.',
   },
   input: {
-    title: '1. Input Data — Predictor | Perkiraan Laku & Atur Stok UMKM',
+    title: 'Input Data | Predictor',
     description:
       'Unggah catatan penjualan harian (.xlsx/.csv), unduh contoh format, atau coba data sampel toko makanan dan minuman harian.',
   },
   prediksi: {
-    title: '2. Perkiraan Laku — Predictor | Perkiraan Laku & Atur Stok UMKM',
+    title: 'Perkiraan Laku | Predictor',
     description:
       'Lihat perkiraan jumlah barang yang akan laku untuk 1 minggu, 2 minggu, atau 1 bulan ke depan dengan bahasa yang mudah dipahami.',
   },
   stok: {
-    title: '3. Atur Stok — Predictor | Perkiraan Laku & Atur Stok UMKM',
+    title: 'Atur Stok | Predictor',
     description:
       'Hitung stok cadangan, batas minimum stok, jumlah yang harus dibeli sekarang, dan pantau barang yang hampir kedaluwarsa (≤ 7 hari).',
   },
   rekapitulasi: {
-    title: '4. Daftar Belanja — Predictor | Perkiraan Laku & Atur Stok UMKM',
+    title: 'Daftar Belanja | Predictor',
     description:
       'Ringkasan daftar belanja semua barang diurutkan dari yang paling mendesak, lengkap dengan ekspor Excel (.xlsx) dan Cetak/PDF.',
   },
   tentang: {
-    title: 'Tentang — Predictor | Mahabarata Team · Prodi RPL UPI',
+    title: 'Tentang | Predictor',
     description:
       'Profil Mahabarata Team (Program Studi Rekayasa Perangkat Lunak, Universitas Pendidikan Indonesia), panduan pemilik toko, dan dokumentasi rumus statistik.',
   },

@@ -177,14 +177,13 @@ export function InputDatasetPage({
       {/* Page Header */}
       <header className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 pb-6 border-b border-[#f2f2f3]">
         <div className="space-y-2">
-          <p className="eyebrow-mono text-[#00a6f4]">LANGKAH 01 / DATA PENJUALAN</p>
+          {/* <p className="eyebrow-mono text-[#00a6f4]">LANGKAH 01 / DATA PENJUALAN</p> */}
           <h1 className="text-3xl sm:text-[2.4rem] font-semibold tracking-[-0.03em] text-[#030712] leading-tight">
             Input Data Penjualan
           </h1>
           <p className="text-[15px] sm:text-[16px] text-[#364153] max-w-2xl leading-relaxed">
             Unggah catatan penjualan harian dari Excel (<span className="font-mono text-sm">.xlsx</span>)
-            atau <span className="font-mono text-sm">.csv</span>, atau klik tombol data contoh toko
-            harian di bawah ini untuk langsung mencoba.
+            atau <span className="font-mono text-sm">.csv</span>
           </p>
         </div>
 
@@ -224,11 +223,7 @@ export function InputDatasetPage({
                       : 'Gunakan Data Sampel UMKM'}
                   </span>
                 </button>
-                <p className="text-[13px] text-[#4a5565] leading-relaxed">
-                  Langsung mengisi 8 barang <strong>toko makanan &amp; minuman harian</strong>{' '}
-                  selama 45 hari (sudah lengkap dengan contoh tanggal kedaluwarsa, peringatan ≤ 7
-                  hari, dan hari toko tutup).
-                </p>
+                
               </div>
 
               <div className="relative flex items-center">

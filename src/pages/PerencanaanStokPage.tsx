@@ -211,15 +211,14 @@ export function PerencanaanStokPage({
       {/* Page Header */}
       <header className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 pb-6 border-b border-[#f2f2f3]">
         <div className="space-y-2">
-          <p className="eyebrow-mono text-[#e12afb]">LANGKAH 03 / ATUR STOK</p>
+          {/* <p className="eyebrow-mono text-[#e12afb]">LANGKAH 03 - ATUR STOK</p> */}
           <h1 className="text-3xl sm:text-[2.4rem] font-semibold tracking-[-0.03em] text-[#030712] leading-tight">
-            Atur Stok &amp; Cek Kedaluwarsa
+            Pengaturan Stok
           </h1>
           <p className="text-[15px] sm:text-[16px] text-[#364153] max-w-2xl leading-relaxed">
-            Sesuaikan lama pengiriman dari supplier dan seberapa aman cadangan yang diinginkan.
-            Sistem otomatis menghitung jumlah yang harus dibeli sekarang dan memisahkan barang yang
-            sudah kedaluwarsa.
+            Atur Stok untuk kedepannya dengan preferensi pribadi.
           </p>
+         
         </div>
 
         <button
@@ -268,7 +267,7 @@ export function PerencanaanStokPage({
                   htmlFor="delivery-days-input"
                   className="block text-sm font-medium text-[#030712]"
                 >
-                  Lama Barang Dikirim Supplier (Hari)
+                  Estimasi Barang Sampai(Hari)
                 </label>
                 <div className="flex items-center gap-2">
                   <button
@@ -308,7 +307,7 @@ export function PerencanaanStokPage({
               {/* Anti-Stockout Level */}
               <div className="space-y-2">
                 <span className="block text-sm font-medium text-[#030712]">
-                  Tingkat Aman Anti-Kehabisan
+                  Tingkat Keamanan Stok
                 </span>
                 <div className="grid grid-cols-3 gap-1.5">
                   {SAFETY_LEVELS.map((opt) => {
@@ -483,103 +482,9 @@ export function PerencanaanStokPage({
                 </div>
               </div>
 
-              {/* Expiry & Waste Warnings */}
-              {(plan.expiredStockRemoved > 0 ||
-                plan.nearExpiredQty > 0 ||
-                plan.predictedWasteInHorizon > 0) && (
-                <div className="sheet-frame rounded-2xl">
-                  <div className="bg-white rounded-xl p-5 sm:p-6 space-y-3.5">
-                    <h3 className="text-[16px] font-semibold text-[#030712]">
-                      Catatan Tanggal Kedaluwarsa
-                    </h3>
-                    <ul className="space-y-3 text-[14px]">
-                      {plan.expiredStockRemoved > 0 && (
-                        <li className="flex items-start gap-2.5 text-[#991b1b]">
-                          <Ban
-                            className="w-4 h-4 text-[#dc2626] shrink-0 mt-1"
-                            aria-hidden="true"
-                          />
-                          <span className="leading-relaxed">
-                            <strong>
-                              Barang Sudah Kedaluwarsa (Otomatis Dikeluarkan dari Stok):
-                            </strong>{' '}
-                            Sebanyak{' '}
-                            <span className="font-mono font-semibold tabular-nums">
-                              {formatInt(plan.expiredStockRemoved)} {plan.unit}
-                            </span>{' '}
-                            sudah lewat dari tanggal {formatDateId(plan.referenceDate)} sehingga
-                            tidak ikut dihitung sebagai stok layak jual.
-                          </span>
-                        </li>
-                      )}
-                      {plan.nearExpiredQty > 0 && plan.nearestExpiredDays !== null && (
-                        <li className="flex items-start gap-2.5 text-[#92400e]">
-                          <Clock
-                            className="w-4 h-4 text-[#d97706] shrink-0 mt-1"
-                            aria-hidden="true"
-                          />
-                          <span className="leading-relaxed">
-                            <strong>Hampir Kedaluwarsa (Sisa ≤ 7 Hari Lagi):</strong> Ada{' '}
-                            <span className="font-mono font-semibold tabular-nums">
-                              {formatInt(plan.nearExpiredQty)} {plan.unit}
-                            </span>{' '}
-                            yang terdekat tinggal{' '}
-                            <strong>
-                              {plan.nearestExpiredDays === 0
-                                ? 'hari ini'
-                                : `${plan.nearestExpiredDays} hari lagi`}
-                            </strong>
-                            . Taruh di rak paling depan supaya laku lebih dulu.
-                          </span>
-                        </li>
-                      )}
-                      {plan.predictedWasteInHorizon > 0 && (
-                        <li className="flex items-start gap-2.5 text-[#92400e]">
-                          <AlertTriangle
-                            className="w-4 h-4 text-[#d97706] shrink-0 mt-1"
-                            aria-hidden="true"
-                          />
-                          <span className="leading-relaxed">
-                            <strong>Risiko Tidak Sempat Terjual:</strong> Melihat kecepatan jual
-                            biasanya, sekitar{' '}
-                            <span className="font-mono font-semibold tabular-nums">
-                              {formatInt(plan.predictedWasteInHorizon)} {plan.unit}
-                            </span>{' '}
-                            berisiko keburu kedaluwarsa sebelum habis, sehingga stok siap pakai
-                            dihitung{' '}
-                            <span className="font-mono font-semibold tabular-nums">
-                              {formatInt(plan.effectiveStock)} {plan.unit}
-                            </span>
-                            .
-                          </span>
-                        </li>
-                      )}
-                    </ul>
-                  </div>
-                </div>
-              )}
+            
 
-              {/* Shelf-Life Short Warning */}
-              {plan.hasShelfLifeWarning && (
-                <div
-                  role="alert"
-                  className="rounded-2xl bg-[#fffbeb] border border-[#fde68a] p-5 sm:p-6 flex items-start gap-3.5 text-[14px] text-[#92400e]"
-                >
-                  <AlertTriangle
-                    className="w-5 h-5 text-[#d97706] shrink-0 mt-0.5"
-                    aria-hidden="true"
-                  />
-                  <div className="space-y-1">
-                    <p className="font-semibold text-[15px] text-[#78350f]">
-                      Peringatan Masa Simpan Pendek
-                    </p>
-                    <p className="leading-relaxed">
-                      {plan.shelfLifeWarningMessage ||
-                        'Peringatan: Jumlah belanja ini terlalu banyak, berisiko tidak habis terjual sebelum tanggal kedaluwarsanya tiba. Sebaiknya pecah pembelian jadi lebih sering dengan jumlah lebih sedikit.'}
-                    </p>
-                  </div>
-                </div>
-              )}
+              
 
               {/* 4 KPI Cards inside sheet-frame */}
               <div className="sheet-frame rounded-2xl">
@@ -602,7 +507,7 @@ export function PerencanaanStokPage({
                       {formatInt(plan.safetyStock)}
                     </p>
                     <p className="text-[12px] text-[#6a7282] leading-snug">
-                      {plan.unit} · Jaga-jaga kalau mendadak ramai
+                      {plan.unit} · Stok Pengaman
                     </p>
                   </div>
 
@@ -614,7 +519,7 @@ export function PerencanaanStokPage({
                       {formatInt(plan.reorderPoint)}
                     </p>
                     <p className="text-[12px] text-[#6a7282] leading-snug">
-                      {plan.unit} · Kalau sisa segini, segera pesan lagi
+                      {plan.unit} · Batas Minimal Stok yang disarankan
                     </p>
                   </div>
 
@@ -632,67 +537,16 @@ export function PerencanaanStokPage({
                 </div>
               </div>
 
-              {/* Plain Stock Reconciliation Strip */}
-              <div className="sheet-frame rounded-2xl">
-                <div className="bg-white rounded-xl p-5 sm:p-6 space-y-4">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <h3 className="text-[16px] font-semibold text-[#030712]">
-                      Rincian Perhitungan Stok Anda
-                    </h3>
-                    <span className="text-[13px] text-[#6a7282]">
-                      Satuan: <strong className="text-[#030712]">{plan.unit}</strong>
-                      {plan.avgShelfLifeDays !== null
-                        ? ` · Masa simpan rata-rata: ±${plan.avgShelfLifeDays} hari`
-                        : ' · Tidak punya batas kedaluwarsa'}
-                    </span>
-                  </div>
-
-                  <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5 text-center">
-                    <div className="bg-[#fafafa] border border-[#f2f2f3] rounded-xl p-3.5">
-                      <p className="text-[12px] text-[#6a7282]">Stok di Rak/Gudang</p>
-                      <p className="text-xl font-mono font-semibold tabular-nums text-[#030712] mt-1">
-                        {formatInt(plan.totalPhysicalStock)}
-                      </p>
-                    </div>
-                    <div className="bg-[#fef2f2] border border-[#fecaca] rounded-xl p-3.5">
-                      <p className="text-[12px] text-[#991b1b]">− Kedaluwarsa</p>
-                      <p className="text-xl font-mono font-semibold tabular-nums text-[#991b1b] mt-1">
-                        {formatInt(plan.expiredStockRemoved)}
-                      </p>
-                    </div>
-                    <div className="bg-[#e6f8ff]/60 border border-[#74d4ff]/50 rounded-xl p-3.5">
-                      <p className="text-[12px] text-[#00598a]">= Layak Jual</p>
-                      <p className="text-xl font-mono font-semibold tabular-nums text-[#00598a] mt-1">
-                        {formatInt(plan.activeStock)}
-                      </p>
-                    </div>
-                    <div className="bg-[#fffbeb] border border-[#fde68a] rounded-xl p-3.5">
-                      <p className="text-[12px] text-[#92400e]">− Risiko Hangus</p>
-                      <p className="text-xl font-mono font-semibold tabular-nums text-[#92400e] mt-1">
-                        {formatInt(plan.predictedWasteInHorizon)}
-                      </p>
-                    </div>
-                    <div className="bg-[#ecfdf5] border border-[#a7f3d0] rounded-xl p-3.5 col-span-2 sm:col-span-1">
-                      <p className="text-[12px] text-[#065f46]">= Stok Siap Pakai</p>
-                      <p className="text-xl font-mono font-semibold tabular-nums text-[#065f46] mt-1">
-                        {formatInt(plan.effectiveStock)}
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </div>
+          
 
               {/* Multi-Batch Expiry Table */}
               <div className="sheet-frame rounded-2xl">
                 <div className="bg-white rounded-xl p-5 sm:p-6 space-y-4">
                   <div>
                     <h3 className="text-[16px] font-semibold text-[#030712]">
-                      Daftar Kloter / Tanggal Kedaluwarsa ({plan.allBatches.length} kloter)
+                      Informasi Expired Barang ({plan.allBatches.length} kloter)
                     </h3>
-                    <p className="text-[14px] text-[#4a5565] mt-0.5">
-                      Dihitung dengan urutan barang yang paling cepat kedaluwarsa dijual terlebih
-                      dahulu selama {plan.horizonDays} hari ke depan.
-                    </p>
+                    
                   </div>
 
                   <div className="overflow-x-auto -mx-5 sm:-mx-6 px-5 sm:px-6">
@@ -765,7 +619,7 @@ export function PerencanaanStokPage({
                       aria-hidden="true"
                     />
                     <span>
-                      Lihat Detail Teknis (Untuk Mahasiswa/Dosen) — Rumus SS, ROP &amp; Q_order
+                      Perhitungan
                     </span>
                   </span>
                   <ChevronDown
